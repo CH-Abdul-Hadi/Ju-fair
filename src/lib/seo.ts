@@ -25,7 +25,7 @@ export { SITE_URL, ROUTES, absoluteUrl, localizedPath, type RoutePath };
  * `cn` is our internal key; `zh-Hans` is what search engines expect for
  * Simplified Chinese.
  */
-const HREFLANG: Record<Lang, string> = { en: "en", cn: "zh-Hans" };
+const HREFLANG: Record<Lang, string> = { en: "en", cn: "zh-CN" };
 const OG_LOCALE: Record<Lang, string> = { en: "en_US", cn: "zh_CN" };
 
 /**
@@ -86,6 +86,22 @@ type PageMeta = {
 };
 
 const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
+  "/upcoming-exhibitions": {
+    en: {
+      title: "Upcoming Exhibitions | JU Fair Global",
+      description: "Explore upcoming international exhibitions with JU Fair Global. Discover exhibitor opportunities, business networking and professional exhibition support.",
+      ogTitle: "Upcoming Exhibitions — JU Fair Global",
+      ogDescription: "Discover. Connect. Exhibit. Grow. Explore international exhibition opportunities with JU Fair Global.",
+      keywords: ["upcoming exhibitions", "international trade fairs", "exhibitor opportunities"],
+    },
+    cn: {
+      title: "即将举办的展会 | JU Fair Global",
+      description: "与 JU Fair Global 一起探索即将举办的国际展会，了解参展机会、商务交流及专业展会支持服务，连接全球商业伙伴。",
+      ogTitle: "即将举办的展会 — JU Fair Global",
+      ogDescription: "发现机遇，建立联系，参展拓展。与 JU Fair Global 一起探索国际展会机会。",
+      keywords: ["即将举办的展会", "国际贸易展览会", "参展机会"],
+    },
+  },
   "/": {
     en: {
       title: "Trade Fair Buyer Recruitment & Matchmaking | JU Fair Global",
@@ -113,9 +129,9 @@ const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
 
   "/about": {
     en: {
-      title: "About Us — Shanghai Exhibition Services | JU Fair Global",
+      title: "About JU Fair Global | Trade Fair Buyer Recruitment, Shanghai",
       description:
-        "Founded in Shanghai in 2022 as a division of JU Global, we exist to fix one problem: buyers and suppliers not connecting at trade events. Our story and values.",
+        "Meet JU Fair Global in Shanghai, China. Learn about our approach to international buyer recruitment, business matchmaking and exhibition sales representation.",
       ogTitle: "About JU Fair Global",
       ogDescription:
         "A Shanghai exhibition services company built to turn trade events into long-term business.",
@@ -137,7 +153,7 @@ const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
 
   "/services": {
     en: {
-      title: "Buyer Recruitment & Exhibition Services | JU Fair Global",
+      title: "Buyer Recruitment & Matchmaking Services | JU Fair Global",
       description:
         "Four services for organisers and exhibitors: international buyer recruitment, B2B matchmaking, buyer visa support and exhibition sales representation.",
       ogTitle: "Our Services — JU Fair Global",
@@ -162,7 +178,7 @@ const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
 
   "/experience": {
     en: {
-      title: "Exhibition Case Studies & Results | JU Fair Global",
+      title: "Our Experience | JU Fair Global",
       description:
         "Canton Fair, Yiwu International Commodities Fair, ShanghaiTex and four more — the exhibitions we support, the buyers we brought, and the deals that closed.",
       ogTitle: "Our Experience — JU Fair Global",
@@ -187,7 +203,7 @@ const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
 
   "/global-network": {
     en: {
-      title: "Global Buyer Network — 11 Countries | JU Fair Global",
+      title: "Global Network - 11 Countries | JU Fair Global",
       description:
         "Local buyer networks across Europe, the Middle East, South Asia and North America — 11 countries, each worked by a team recruiting in its own language.",
       ogTitle: "Global Network — JU Fair Global",
@@ -235,7 +251,7 @@ const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
 
   "/contact": {
     en: {
-      title: "Contact Us — Shanghai, China | JU Fair Global",
+      title: "Contact JU Fair Global | Shanghai, China",
       description:
         "Talk to our Shanghai team about buyer recruitment, business matchmaking or exhibition representation. Every enquiry gets a reply within one business day.",
       ogTitle: "Contact JU Fair Global",
@@ -438,6 +454,7 @@ const PAVILION_CARD: OgImage = {
 };
 
 const OG_IMAGES: Record<RoutePath, OgImage> = {
+  "/upcoming-exhibitions": HERO_CARD,
   "/": HERO_CARD,
   "/global-network": HERO_CARD,
   "/contact": HERO_CARD,

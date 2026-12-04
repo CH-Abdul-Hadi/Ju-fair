@@ -62,6 +62,9 @@ export function WorldMap({
         <img
           src={mapImageSrc}
           alt="Real World Map — Global Network"
+          width={1024}
+          height={1024}
+          decoding="async"
           className="w-full h-auto object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100 min-h-[260px]"
           loading="lazy"
         />

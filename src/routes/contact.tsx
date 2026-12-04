@@ -72,7 +72,7 @@ export function ContactPage() {
                           <path d="M20 6 9 17l-5-5" pathLength={1} className="check-draw" />
                         </svg>
                       </div>
-                      <h3 className="text-heading font-bold text-primary mb-3">{tx.form.success.title}</h3>
+                      <h2 className="text-heading font-bold text-primary mb-3">{tx.form.success.title}</h2>
                       <p className="text-[16px] text-muted-foreground leading-[1.6] mb-8">
                         {tx.form.success.desc}
                       </p>
@@ -114,7 +114,7 @@ export function ContactPage() {
                     className="absolute inset-0 opacity-[0.05]"
                     style={{ backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)", backgroundSize: "16px 16px" }}
                   />
-                  <h3 className="font-bold text-[20px] text-white mb-6 relative z-10">{tx.sidebar.contactInfo}</h3>
+                  <h2 className="font-bold text-[20px] text-white mb-6 relative z-10">{tx.sidebar.contactInfo}</h2>
                   <ul className="space-y-6 text-[15px] text-white/80 relative z-10">
                     <li className="flex gap-4">
                       <div className="w-10 h-10 rounded-full bg-white/10 grid place-items-center shrink-0">
@@ -157,7 +157,7 @@ export function ContactPage() {
 
               <ScrollReveal direction="right" delay={200}>
                 <div className="card-elevated p-8 text-center">
-                  <h3 className="font-bold text-[18px] text-primary mb-5">{tx.sidebar.connectWith}</h3>
+                  <h2 className="font-bold text-[18px] text-primary mb-5">{tx.sidebar.connectWith}</h2>
                   <div className="flex justify-center gap-4">
                     {[
                       { icon: Facebook,     href: "https://www.facebook.com/share/1BdSxmw4wg/", name: "Facebook" },

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteLayout, PageHero } from "@/components/site/SiteLayout";
+import { LocalizedLink } from "@/components/site/LocalizedLink";
 import { SectionTitle } from "@/components/site/SectionTitle";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
 import { WorldMap } from "@/components/site/WorldMap";
@@ -208,6 +209,21 @@ export function NetworkPage() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+      <section className="border-t border-border bg-surface py-10">
+        <div className="container-x max-w-4xl text-base leading-relaxed text-muted-foreground">
+          <p>
+            {lang === "cn" ? "了解我们的网络如何支持" : "Discover how our network supports "}
+            <LocalizedLink to="/services" className="font-semibold text-primary underline underline-offset-4">
+              {lang === "cn" ? "国际买家邀约与商贸配对" : "international buyer recruitment and matchmaking"}
+            </LocalizedLink>
+            {lang === "cn" ? "，并查看" : ", and explore our "}
+            <LocalizedLink to="/experience" className="font-semibold text-primary underline underline-offset-4">
+              {lang === "cn" ? "展会服务案例" : "exhibition support case studies"}
+            </LocalizedLink>
+            {lang === "cn" ? "。" : "."}
+          </p>
         </div>
       </section>
     </SiteLayout>

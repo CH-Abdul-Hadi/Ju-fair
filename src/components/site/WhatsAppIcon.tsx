@@ -22,7 +22,7 @@ export function WhatsAppIcon({ size = 18, className = "" }: WhatsAppIconProps) {
 // Helper to generate encoded WhatsApp link with message
 export const WHATSAPP_NUMBER = "8613162555370";
 export const WHATSAPP_MESSAGE =
-  "Hello JU FAIR GLOBAL team, I am interested in your buyer recruitment and exhibition services. I would like to discuss potential trade opportunities.";
+  "Hello JU Fair Global team, I am interested in your buyer recruitment and exhibition services. I would like to discuss potential trade opportunities.";
 
 export function getWhatsAppLink(message: string = WHATSAPP_MESSAGE) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

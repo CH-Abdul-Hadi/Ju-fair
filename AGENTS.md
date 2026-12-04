@@ -10,3 +10,7 @@
 > the editor, so keep the branch in a working state.
 
 <!-- LOVABLE:END -->
+
+## Project working instructions
+
+Read and follow [codex.md](codex.md) before starting any task in this repository.

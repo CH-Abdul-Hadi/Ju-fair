@@ -51,6 +51,7 @@ export const ROUTES = [
   "/",
   "/about",
   "/services",
+  "/upcoming-exhibitions",
   "/experience",
   "/global-network",
   "/partner",

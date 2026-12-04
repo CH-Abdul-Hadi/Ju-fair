@@ -19,6 +19,8 @@
 
 import type { Lang } from "@/translations";
 import { t } from "@/translations";
+import { breadcrumbLabel } from "@/lib/breadcrumbs";
+import type { RoutePath } from "@/lib/paths";
 
 /** Client-confirmed contact details. Single source — see SEO.md §2b. */
 const PHONE = "+86 131 6255 5370";
@@ -77,18 +79,15 @@ function organization(ctx: GraphContext) {
   return {
     "@type": "Organization",
     "@id": `${ctx.siteUrl}/#organization`,
-    name: "JU FAIR GLOBAL",
-    alternateName: "JU Fair Global",
-    url: ctx.siteUrl,
-    foundingDate: "2022",
+    name: "JU Fair Global",
+    alternateName: "JU Fair",
+    url: `${ctx.siteUrl}/`,
     description:
       ctx.lang === "cn"
         ? "总部位于中国上海的展会服务公司，提供国际买家邀约、B2B 商贸配对、买家接待支持与展位销售代理。"
         : "Shanghai-based exhibition services company providing international buyer recruitment, B2B matchmaking, buyer support and exhibition sales representation.",
     parentOrganization: { "@type": "Organization", name: "JU GLOBAL" },
-    // A genuinely square 512x512 icon. This previously pointed at
-    // favicon.png and declared 512x512, but that file is a 1091x749 wordmark —
-    // the dimensions in the markup did not describe the file.
+    // Square version of the full JU Fair Global logo, matching the site icons.
     logo: {
       "@type": "ImageObject",
       url: `${ctx.siteUrl}/icon-512.png`,
@@ -127,8 +126,9 @@ function website(ctx: GraphContext) {
   return {
     "@type": "WebSite",
     "@id": `${ctx.siteUrl}/#website`,
-    url: ctx.siteUrl,
-    name: "JU FAIR GLOBAL",
+    url: `${ctx.siteUrl}/`,
+    name: "JU Fair Global",
+    alternateName: "JU Fair",
     publisher: { "@id": `${ctx.siteUrl}/#organization` },
     inLanguage: SCHEMA_LANG[ctx.lang],
   };
@@ -176,13 +176,13 @@ function breadcrumb(ctx: GraphContext) {
       {
         "@type": "ListItem",
         position: 1,
-        name: ctx.lang === "cn" ? "首页" : "Home",
+        name: breadcrumbLabel("/", ctx.lang),
         item: ctx.homeUrl,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: ctx.name,
+        name: ctx.path === "/upcoming-exhibitions" ? ctx.name : breadcrumbLabel(ctx.path as RoutePath, ctx.lang),
         item: ctx.pageUrl,
       },
     ],

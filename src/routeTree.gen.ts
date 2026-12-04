@@ -9,82 +9,43 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as YiwuCommoditiesFairBuyerSupportRouteImport } from './routes/yiwu-commodities-fair-buyer-support'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as ShanghaitexMatchmakingRouteImport } from './routes/shanghaitex-matchmaking'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PartnerRouteImport } from './routes/partner'
-import { Route as GlobalNetworkRouteImport } from './routes/global-network'
-import { Route as FaqsRouteImport } from './routes/faqs'
-import { Route as ExperienceRouteImport } from './routes/experience'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CantonFairBuyerRecruitmentRouteImport } from './routes/canton-fair-buyer-recruitment'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CantonFairBuyerRecruitmentRouteImport } from './routes/canton-fair-buyer-recruitment'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as GlobalNetworkRouteImport } from './routes/global-network'
+import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ShanghaitexMatchmakingRouteImport } from './routes/shanghaitex-matchmaking'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UpcomingExhibitionsRouteImport } from './routes/upcoming-exhibitions'
+import { Route as YiwuCommoditiesFairBuyerSupportRouteImport } from './routes/yiwu-commodities-fair-buyer-support'
 import { Route as CnIndexRouteImport } from './routes/cn.index'
-import { Route as CnYiwuCommoditiesFairBuyerSupportRouteImport } from './routes/cn.yiwu-commodities-fair-buyer-support'
-import { Route as CnTermsRouteImport } from './routes/cn.terms'
-import { Route as CnShanghaitexMatchmakingRouteImport } from './routes/cn.shanghaitex-matchmaking'
-import { Route as CnServicesRouteImport } from './routes/cn.services'
-import { Route as CnPrivacyRouteImport } from './routes/cn.privacy'
-import { Route as CnPartnerRouteImport } from './routes/cn.partner'
-import { Route as CnGlobalNetworkRouteImport } from './routes/cn.global-network'
-import { Route as CnFaqsRouteImport } from './routes/cn.faqs'
-import { Route as CnExperienceRouteImport } from './routes/cn.experience'
-import { Route as CnContactRouteImport } from './routes/cn.contact'
-import { Route as CnCantonFairBuyerRecruitmentRouteImport } from './routes/cn.canton-fair-buyer-recruitment'
 import { Route as CnAboutRouteImport } from './routes/cn.about'
+import { Route as CnCantonFairBuyerRecruitmentRouteImport } from './routes/cn.canton-fair-buyer-recruitment'
+import { Route as CnContactRouteImport } from './routes/cn.contact'
+import { Route as CnExperienceRouteImport } from './routes/cn.experience'
+import { Route as CnFaqsRouteImport } from './routes/cn.faqs'
+import { Route as CnGlobalNetworkRouteImport } from './routes/cn.global-network'
+import { Route as CnPartnerRouteImport } from './routes/cn.partner'
+import { Route as CnPrivacyRouteImport } from './routes/cn.privacy'
+import { Route as CnServicesRouteImport } from './routes/cn.services'
+import { Route as CnShanghaitexMatchmakingRouteImport } from './routes/cn.shanghaitex-matchmaking'
+import { Route as CnTermsRouteImport } from './routes/cn.terms'
+import { Route as CnUpcomingExhibitionsRouteImport } from './routes/cn.upcoming-exhibitions'
+import { Route as CnYiwuCommoditiesFairBuyerSupportRouteImport } from './routes/cn.yiwu-commodities-fair-buyer-support'
 
-const YiwuCommoditiesFairBuyerSupportRoute =
-  YiwuCommoditiesFairBuyerSupportRouteImport.update({
-    id: '/yiwu-commodities-fair-buyer-support',
-    path: '/yiwu-commodities-fair-buyer-support',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShanghaitexMatchmakingRoute = ShanghaitexMatchmakingRouteImport.update({
-  id: '/shanghaitex-matchmaking',
-  path: '/shanghaitex-matchmaking',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PartnerRoute = PartnerRouteImport.update({
-  id: '/partner',
-  path: '/partner',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GlobalNetworkRoute = GlobalNetworkRouteImport.update({
-  id: '/global-network',
-  path: '/global-network',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqsRoute = FaqsRouteImport.update({
-  id: '/faqs',
-  path: '/faqs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExperienceRoute = ExperienceRouteImport.update({
-  id: '/experience',
-  path: '/experience',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CantonFairBuyerRecruitmentRoute =
@@ -93,71 +54,70 @@ const CantonFairBuyerRecruitmentRoute =
     path: '/canton-fair-buyer-recruitment',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlobalNetworkRoute = GlobalNetworkRouteImport.update({
+  id: '/global-network',
+  path: '/global-network',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerRoute = PartnerRouteImport.update({
+  id: '/partner',
+  path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShanghaitexMatchmakingRoute = ShanghaitexMatchmakingRouteImport.update({
+  id: '/shanghaitex-matchmaking',
+  path: '/shanghaitex-matchmaking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UpcomingExhibitionsRoute = UpcomingExhibitionsRouteImport.update({
+  id: '/upcoming-exhibitions',
+  path: '/upcoming-exhibitions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YiwuCommoditiesFairBuyerSupportRoute =
+  YiwuCommoditiesFairBuyerSupportRouteImport.update({
+    id: '/yiwu-commodities-fair-buyer-support',
+    path: '/yiwu-commodities-fair-buyer-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CnIndexRoute = CnIndexRouteImport.update({
   id: '/cn/',
   path: '/cn/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CnYiwuCommoditiesFairBuyerSupportRoute =
-  CnYiwuCommoditiesFairBuyerSupportRouteImport.update({
-    id: '/cn/yiwu-commodities-fair-buyer-support',
-    path: '/cn/yiwu-commodities-fair-buyer-support',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const CnTermsRoute = CnTermsRouteImport.update({
-  id: '/cn/terms',
-  path: '/cn/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CnShanghaitexMatchmakingRoute =
-  CnShanghaitexMatchmakingRouteImport.update({
-    id: '/cn/shanghaitex-matchmaking',
-    path: '/cn/shanghaitex-matchmaking',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const CnServicesRoute = CnServicesRouteImport.update({
-  id: '/cn/services',
-  path: '/cn/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CnPrivacyRoute = CnPrivacyRouteImport.update({
-  id: '/cn/privacy',
-  path: '/cn/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CnPartnerRoute = CnPartnerRouteImport.update({
-  id: '/cn/partner',
-  path: '/cn/partner',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CnGlobalNetworkRoute = CnGlobalNetworkRouteImport.update({
-  id: '/cn/global-network',
-  path: '/cn/global-network',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CnFaqsRoute = CnFaqsRouteImport.update({
-  id: '/cn/faqs',
-  path: '/cn/faqs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CnExperienceRoute = CnExperienceRouteImport.update({
-  id: '/cn/experience',
-  path: '/cn/experience',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CnContactRoute = CnContactRouteImport.update({
-  id: '/cn/contact',
-  path: '/cn/contact',
+const CnAboutRoute = CnAboutRouteImport.update({
+  id: '/cn/about',
+  path: '/cn/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CnCantonFairBuyerRecruitmentRoute =
@@ -166,11 +126,63 @@ const CnCantonFairBuyerRecruitmentRoute =
     path: '/cn/canton-fair-buyer-recruitment',
     getParentRoute: () => rootRouteImport,
   } as any)
-const CnAboutRoute = CnAboutRouteImport.update({
-  id: '/cn/about',
-  path: '/cn/about',
+const CnContactRoute = CnContactRouteImport.update({
+  id: '/cn/contact',
+  path: '/cn/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CnExperienceRoute = CnExperienceRouteImport.update({
+  id: '/cn/experience',
+  path: '/cn/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnFaqsRoute = CnFaqsRouteImport.update({
+  id: '/cn/faqs',
+  path: '/cn/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnGlobalNetworkRoute = CnGlobalNetworkRouteImport.update({
+  id: '/cn/global-network',
+  path: '/cn/global-network',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnPartnerRoute = CnPartnerRouteImport.update({
+  id: '/cn/partner',
+  path: '/cn/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnPrivacyRoute = CnPrivacyRouteImport.update({
+  id: '/cn/privacy',
+  path: '/cn/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnServicesRoute = CnServicesRouteImport.update({
+  id: '/cn/services',
+  path: '/cn/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnShanghaitexMatchmakingRoute =
+  CnShanghaitexMatchmakingRouteImport.update({
+    id: '/cn/shanghaitex-matchmaking',
+    path: '/cn/shanghaitex-matchmaking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CnTermsRoute = CnTermsRouteImport.update({
+  id: '/cn/terms',
+  path: '/cn/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnUpcomingExhibitionsRoute = CnUpcomingExhibitionsRouteImport.update({
+  id: '/cn/upcoming-exhibitions',
+  path: '/cn/upcoming-exhibitions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnYiwuCommoditiesFairBuyerSupportRoute =
+  CnYiwuCommoditiesFairBuyerSupportRouteImport.update({
+    id: '/cn/yiwu-commodities-fair-buyer-support',
+    path: '/cn/yiwu-commodities-fair-buyer-support',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -185,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/shanghaitex-matchmaking': typeof ShanghaitexMatchmakingRoute
   '/terms': typeof TermsRoute
+  '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
   '/cn/about': typeof CnAboutRoute
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
@@ -197,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/cn/services': typeof CnServicesRoute
   '/cn/shanghaitex-matchmaking': typeof CnShanghaitexMatchmakingRoute
   '/cn/terms': typeof CnTermsRoute
+  '/cn/upcoming-exhibitions': typeof CnUpcomingExhibitionsRoute
   '/cn/yiwu-commodities-fair-buyer-support': typeof CnYiwuCommoditiesFairBuyerSupportRoute
   '/cn/': typeof CnIndexRoute
 }
@@ -213,6 +227,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/shanghaitex-matchmaking': typeof ShanghaitexMatchmakingRoute
   '/terms': typeof TermsRoute
+  '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
   '/cn/about': typeof CnAboutRoute
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
@@ -225,6 +240,7 @@ export interface FileRoutesByTo {
   '/cn/services': typeof CnServicesRoute
   '/cn/shanghaitex-matchmaking': typeof CnShanghaitexMatchmakingRoute
   '/cn/terms': typeof CnTermsRoute
+  '/cn/upcoming-exhibitions': typeof CnUpcomingExhibitionsRoute
   '/cn/yiwu-commodities-fair-buyer-support': typeof CnYiwuCommoditiesFairBuyerSupportRoute
   '/cn': typeof CnIndexRoute
 }
@@ -242,6 +258,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/shanghaitex-matchmaking': typeof ShanghaitexMatchmakingRoute
   '/terms': typeof TermsRoute
+  '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
   '/cn/about': typeof CnAboutRoute
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
@@ -254,6 +271,7 @@ export interface FileRoutesById {
   '/cn/services': typeof CnServicesRoute
   '/cn/shanghaitex-matchmaking': typeof CnShanghaitexMatchmakingRoute
   '/cn/terms': typeof CnTermsRoute
+  '/cn/upcoming-exhibitions': typeof CnUpcomingExhibitionsRoute
   '/cn/yiwu-commodities-fair-buyer-support': typeof CnYiwuCommoditiesFairBuyerSupportRoute
   '/cn/': typeof CnIndexRoute
 }
@@ -272,6 +290,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/shanghaitex-matchmaking'
     | '/terms'
+    | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
     | '/cn/about'
     | '/cn/canton-fair-buyer-recruitment'
@@ -284,6 +303,7 @@ export interface FileRouteTypes {
     | '/cn/services'
     | '/cn/shanghaitex-matchmaking'
     | '/cn/terms'
+    | '/cn/upcoming-exhibitions'
     | '/cn/yiwu-commodities-fair-buyer-support'
     | '/cn/'
   fileRoutesByTo: FileRoutesByTo
@@ -300,6 +320,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/shanghaitex-matchmaking'
     | '/terms'
+    | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
     | '/cn/about'
     | '/cn/canton-fair-buyer-recruitment'
@@ -312,6 +333,7 @@ export interface FileRouteTypes {
     | '/cn/services'
     | '/cn/shanghaitex-matchmaking'
     | '/cn/terms'
+    | '/cn/upcoming-exhibitions'
     | '/cn/yiwu-commodities-fair-buyer-support'
     | '/cn'
   id:
@@ -328,6 +350,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/shanghaitex-matchmaking'
     | '/terms'
+    | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
     | '/cn/about'
     | '/cn/canton-fair-buyer-recruitment'
@@ -340,6 +363,7 @@ export interface FileRouteTypes {
     | '/cn/services'
     | '/cn/shanghaitex-matchmaking'
     | '/cn/terms'
+    | '/cn/upcoming-exhibitions'
     | '/cn/yiwu-commodities-fair-buyer-support'
     | '/cn/'
   fileRoutesById: FileRoutesById
@@ -357,6 +381,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   ShanghaitexMatchmakingRoute: typeof ShanghaitexMatchmakingRoute
   TermsRoute: typeof TermsRoute
+  UpcomingExhibitionsRoute: typeof UpcomingExhibitionsRoute
   YiwuCommoditiesFairBuyerSupportRoute: typeof YiwuCommoditiesFairBuyerSupportRoute
   CnAboutRoute: typeof CnAboutRoute
   CnCantonFairBuyerRecruitmentRoute: typeof CnCantonFairBuyerRecruitmentRoute
@@ -369,87 +394,18 @@ export interface RootRouteChildren {
   CnServicesRoute: typeof CnServicesRoute
   CnShanghaitexMatchmakingRoute: typeof CnShanghaitexMatchmakingRoute
   CnTermsRoute: typeof CnTermsRoute
+  CnUpcomingExhibitionsRoute: typeof CnUpcomingExhibitionsRoute
   CnYiwuCommoditiesFairBuyerSupportRoute: typeof CnYiwuCommoditiesFairBuyerSupportRoute
   CnIndexRoute: typeof CnIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/yiwu-commodities-fair-buyer-support': {
-      id: '/yiwu-commodities-fair-buyer-support'
-      path: '/yiwu-commodities-fair-buyer-support'
-      fullPath: '/yiwu-commodities-fair-buyer-support'
-      preLoaderRoute: typeof YiwuCommoditiesFairBuyerSupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shanghaitex-matchmaking': {
-      id: '/shanghaitex-matchmaking'
-      path: '/shanghaitex-matchmaking'
-      fullPath: '/shanghaitex-matchmaking'
-      preLoaderRoute: typeof ShanghaitexMatchmakingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/partner': {
-      id: '/partner'
-      path: '/partner'
-      fullPath: '/partner'
-      preLoaderRoute: typeof PartnerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/global-network': {
-      id: '/global-network'
-      path: '/global-network'
-      fullPath: '/global-network'
-      preLoaderRoute: typeof GlobalNetworkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faqs': {
-      id: '/faqs'
-      path: '/faqs'
-      fullPath: '/faqs'
-      preLoaderRoute: typeof FaqsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/experience': {
-      id: '/experience'
-      path: '/experience'
-      fullPath: '/experience'
-      preLoaderRoute: typeof ExperienceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/canton-fair-buyer-recruitment': {
-      id: '/canton-fair-buyer-recruitment'
-      path: '/canton-fair-buyer-recruitment'
-      fullPath: '/canton-fair-buyer-recruitment'
-      preLoaderRoute: typeof CantonFairBuyerRecruitmentRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -459,11 +415,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/canton-fair-buyer-recruitment': {
+      id: '/canton-fair-buyer-recruitment'
+      path: '/canton-fair-buyer-recruitment'
+      fullPath: '/canton-fair-buyer-recruitment'
+      preLoaderRoute: typeof CantonFairBuyerRecruitmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/global-network': {
+      id: '/global-network'
+      path: '/global-network'
+      fullPath: '/global-network'
+      preLoaderRoute: typeof GlobalNetworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner': {
+      id: '/partner'
+      path: '/partner'
+      fullPath: '/partner'
+      preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shanghaitex-matchmaking': {
+      id: '/shanghaitex-matchmaking'
+      path: '/shanghaitex-matchmaking'
+      fullPath: '/shanghaitex-matchmaking'
+      preLoaderRoute: typeof ShanghaitexMatchmakingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upcoming-exhibitions': {
+      id: '/upcoming-exhibitions'
+      path: '/upcoming-exhibitions'
+      fullPath: '/upcoming-exhibitions'
+      preLoaderRoute: typeof UpcomingExhibitionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yiwu-commodities-fair-buyer-support': {
+      id: '/yiwu-commodities-fair-buyer-support'
+      path: '/yiwu-commodities-fair-buyer-support'
+      fullPath: '/yiwu-commodities-fair-buyer-support'
+      preLoaderRoute: typeof YiwuCommoditiesFairBuyerSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cn/': {
@@ -473,74 +506,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CnIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cn/yiwu-commodities-fair-buyer-support': {
-      id: '/cn/yiwu-commodities-fair-buyer-support'
-      path: '/cn/yiwu-commodities-fair-buyer-support'
-      fullPath: '/cn/yiwu-commodities-fair-buyer-support'
-      preLoaderRoute: typeof CnYiwuCommoditiesFairBuyerSupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/terms': {
-      id: '/cn/terms'
-      path: '/cn/terms'
-      fullPath: '/cn/terms'
-      preLoaderRoute: typeof CnTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/shanghaitex-matchmaking': {
-      id: '/cn/shanghaitex-matchmaking'
-      path: '/cn/shanghaitex-matchmaking'
-      fullPath: '/cn/shanghaitex-matchmaking'
-      preLoaderRoute: typeof CnShanghaitexMatchmakingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/services': {
-      id: '/cn/services'
-      path: '/cn/services'
-      fullPath: '/cn/services'
-      preLoaderRoute: typeof CnServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/privacy': {
-      id: '/cn/privacy'
-      path: '/cn/privacy'
-      fullPath: '/cn/privacy'
-      preLoaderRoute: typeof CnPrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/partner': {
-      id: '/cn/partner'
-      path: '/cn/partner'
-      fullPath: '/cn/partner'
-      preLoaderRoute: typeof CnPartnerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/global-network': {
-      id: '/cn/global-network'
-      path: '/cn/global-network'
-      fullPath: '/cn/global-network'
-      preLoaderRoute: typeof CnGlobalNetworkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/faqs': {
-      id: '/cn/faqs'
-      path: '/cn/faqs'
-      fullPath: '/cn/faqs'
-      preLoaderRoute: typeof CnFaqsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/experience': {
-      id: '/cn/experience'
-      path: '/cn/experience'
-      fullPath: '/cn/experience'
-      preLoaderRoute: typeof CnExperienceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cn/contact': {
-      id: '/cn/contact'
-      path: '/cn/contact'
-      fullPath: '/cn/contact'
-      preLoaderRoute: typeof CnContactRouteImport
+    '/cn/about': {
+      id: '/cn/about'
+      path: '/cn/about'
+      fullPath: '/cn/about'
+      preLoaderRoute: typeof CnAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cn/canton-fair-buyer-recruitment': {
@@ -550,11 +520,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CnCantonFairBuyerRecruitmentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cn/about': {
-      id: '/cn/about'
-      path: '/cn/about'
-      fullPath: '/cn/about'
-      preLoaderRoute: typeof CnAboutRouteImport
+    '/cn/contact': {
+      id: '/cn/contact'
+      path: '/cn/contact'
+      fullPath: '/cn/contact'
+      preLoaderRoute: typeof CnContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/experience': {
+      id: '/cn/experience'
+      path: '/cn/experience'
+      fullPath: '/cn/experience'
+      preLoaderRoute: typeof CnExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/faqs': {
+      id: '/cn/faqs'
+      path: '/cn/faqs'
+      fullPath: '/cn/faqs'
+      preLoaderRoute: typeof CnFaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/global-network': {
+      id: '/cn/global-network'
+      path: '/cn/global-network'
+      fullPath: '/cn/global-network'
+      preLoaderRoute: typeof CnGlobalNetworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/partner': {
+      id: '/cn/partner'
+      path: '/cn/partner'
+      fullPath: '/cn/partner'
+      preLoaderRoute: typeof CnPartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/privacy': {
+      id: '/cn/privacy'
+      path: '/cn/privacy'
+      fullPath: '/cn/privacy'
+      preLoaderRoute: typeof CnPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/services': {
+      id: '/cn/services'
+      path: '/cn/services'
+      fullPath: '/cn/services'
+      preLoaderRoute: typeof CnServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/shanghaitex-matchmaking': {
+      id: '/cn/shanghaitex-matchmaking'
+      path: '/cn/shanghaitex-matchmaking'
+      fullPath: '/cn/shanghaitex-matchmaking'
+      preLoaderRoute: typeof CnShanghaitexMatchmakingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/terms': {
+      id: '/cn/terms'
+      path: '/cn/terms'
+      fullPath: '/cn/terms'
+      preLoaderRoute: typeof CnTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/upcoming-exhibitions': {
+      id: '/cn/upcoming-exhibitions'
+      path: '/cn/upcoming-exhibitions'
+      fullPath: '/cn/upcoming-exhibitions'
+      preLoaderRoute: typeof CnUpcomingExhibitionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/yiwu-commodities-fair-buyer-support': {
+      id: '/cn/yiwu-commodities-fair-buyer-support'
+      path: '/cn/yiwu-commodities-fair-buyer-support'
+      fullPath: '/cn/yiwu-commodities-fair-buyer-support'
+      preLoaderRoute: typeof CnYiwuCommoditiesFairBuyerSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -573,6 +613,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   ShanghaitexMatchmakingRoute: ShanghaitexMatchmakingRoute,
   TermsRoute: TermsRoute,
+  UpcomingExhibitionsRoute: UpcomingExhibitionsRoute,
   YiwuCommoditiesFairBuyerSupportRoute: YiwuCommoditiesFairBuyerSupportRoute,
   CnAboutRoute: CnAboutRoute,
   CnCantonFairBuyerRecruitmentRoute: CnCantonFairBuyerRecruitmentRoute,
@@ -585,6 +626,7 @@ const rootRouteChildren: RootRouteChildren = {
   CnServicesRoute: CnServicesRoute,
   CnShanghaitexMatchmakingRoute: CnShanghaitexMatchmakingRoute,
   CnTermsRoute: CnTermsRoute,
+  CnUpcomingExhibitionsRoute: CnUpcomingExhibitionsRoute,
   CnYiwuCommoditiesFairBuyerSupportRoute:
     CnYiwuCommoditiesFairBuyerSupportRoute,
   CnIndexRoute: CnIndexRoute,

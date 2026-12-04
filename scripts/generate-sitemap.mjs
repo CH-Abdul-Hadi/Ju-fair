@@ -76,18 +76,18 @@ const priority = (path) =>
           : "0.8";
 const changefreq = (path) => (path === "/" ? "weekly" : LOW.includes(path) ? "yearly" : "monthly");
 
-const lastmod = new Date().toISOString().slice(0, 10);
+// Omit lastmod until actual content modification dates are available.
+// A build date is not evidence that every page's content changed.
 
 const entries = routes
   .flatMap((path) =>
     ["en", "cn"].map(
       (lang) => `  <url>
     <loc>${url(path, lang)}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>${changefreq(path)}</changefreq>
     <priority>${priority(path)}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${url(path, "en")}" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="${url(path, "cn")}" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="${url(path, "cn")}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${url(path, "en")}" />
   </url>`,
     ),

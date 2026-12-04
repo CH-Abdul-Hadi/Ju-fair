@@ -1,0 +1,34 @@
+# JU Fair Global
+
+> JU Fair Global is an exhibition services company based in Shanghai, China, connecting international buyers with trade opportunities through buyer recruitment, business matchmaking, buyer support, and exhibition sales representation.
+
+This website introduces JU Fair Global's services, exhibition experience, international network, upcoming exhibition opportunities, and partnership options. It serves exhibition organizers, exhibitors, international buyers, and potential regional representatives.
+
+Core services include sourcing and inviting qualified international buyers; coordinating one-to-one B2B meetings with interpretation support; assisting buyers with invitation letters, visas, accommodation, and local transport; and representing exhibitions to recruit exhibitors.
+
+The canonical website is https://www.jufairglobal.com. English pages use unprefixed paths. Simplified Chinese equivalents use /cn, with the Chinese homepage at /cn. Refer to the linked pages for current service details, exhibition information, and contact information.
+
+## Main pages
+
+- [Home](https://www.jufairglobal.com/): Overview of the company and its international trade and exhibition services.
+- [About us](https://www.jufairglobal.com/about): Company background, mission, and approach.
+- [Services](https://www.jufairglobal.com/services): International buyer recruitment, business matchmaking, buyer support, and exhibition sales representation.
+- [Upcoming exhibitions](https://www.jufairglobal.com/upcoming-exhibitions): Exhibition opportunities and participation enquiries.
+- [Our experience](https://www.jufairglobal.com/experience): Past exhibition engagements and reported results.
+- [Global network](https://www.jufairglobal.com/global-network): International reach and regional network.
+- [Become our partner](https://www.jufairglobal.com/partner): Partnership opportunities for organizers, exhibitors, and regional representatives.
+- [FAQs](https://www.jufairglobal.com/faqs): Answers about recruitment, matchmaking, buyer support, and working with the company.
+- [Contact](https://www.jufairglobal.com/contact): Contact details and business enquiries.
+
+## Exhibition case studies
+
+- [Canton Fair buyer recruitment](https://www.jufairglobal.com/canton-fair-buyer-recruitment): JU Fair Global's buyer recruitment work for Canton Fair.
+- [ShanghaiTex matchmaking](https://www.jufairglobal.com/shanghaitex-matchmaking): Business matchmaking work for textile and garment buyers.
+- [Yiwu Commodities Fair buyer support](https://www.jufairglobal.com/yiwu-commodities-fair-buyer-support): Buyer invitation, travel, and attendance support.
+
+## Optional
+
+- [Simplified Chinese website](https://www.jufairglobal.com/cn): Chinese-language version of the website.
+- [XML sitemap](https://www.jufairglobal.com/sitemap.xml): Index of English and Chinese page URLs.
+- [Privacy policy](https://www.jufairglobal.com/privacy): Website privacy information.
+- [Terms of service](https://www.jufairglobal.com/terms): Terms for using the website.

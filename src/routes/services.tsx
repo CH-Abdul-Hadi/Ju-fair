@@ -109,7 +109,7 @@ export function ServicesPage() {
                 <div
                   className={`relative lg:sticky lg:top-28 ${isEven ? "lg:order-2" : "lg:order-1"}`}
                 >
-                    <div className={`absolute -inset-4 bg-primary/5 rounded-[24px] transform transition-transform duration-500 hover:rotate-0 ${isEven ? "rotate-3" : "-rotate-3"}`} />
+                    <div className={`absolute -inset-2 sm:-inset-4 bg-primary/5 rounded-[24px] transform transition-transform duration-500 hover:rotate-0 ${isEven ? "rotate-3" : "-rotate-3"}`} />
                     <picture>
                       <source
                         type="image/webp"
@@ -146,6 +146,21 @@ export function ServicesPage() {
           </section>
         );
       })}
+      <section className="border-t border-border bg-surface py-10">
+        <div className="container-x max-w-4xl text-base leading-relaxed text-muted-foreground">
+          <p>
+            {lang === "cn" ? "了解我们的服务如何落地：查看" : "See how these services work in practice: explore our "}
+            <LocalizedLink to="/experience" className="font-semibold text-primary underline underline-offset-4">
+              {lang === "cn" ? "展会案例与成果" : "exhibition case studies and results"}
+            </LocalizedLink>
+            {lang === "cn" ? "，并了解支持买家邀约的" : " and the "}
+            <LocalizedLink to="/global-network" className="font-semibold text-primary underline underline-offset-4">
+              {lang === "cn" ? "全球买家网络" : "global buyer network behind our recruitment"}
+            </LocalizedLink>
+            {lang === "cn" ? "。" : "."}
+          </p>
+        </div>
+      </section>
     </SiteLayout>
   );
 }

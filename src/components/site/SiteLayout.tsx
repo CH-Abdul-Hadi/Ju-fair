@@ -4,9 +4,15 @@ import { Footer } from "./Footer";
 import { ScrollProgress } from "./ScrollProgress";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/translations";
+import { useRouterState } from "@tanstack/react-router";
+import { LocalizedLink } from "./LocalizedLink";
+import { stripLang } from "@/lib/paths";
+import { breadcrumbLabel } from "@/lib/breadcrumbs";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { lang } = useLanguage();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const path = stripLang(pathname);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -24,6 +30,22 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <ScrollProgress />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        {path !== "/" && path !== "/upcoming-exhibitions" && (
+          <nav
+            aria-label={lang === "cn" ? "面包屑导航" : "Breadcrumb"}
+            className="bg-primary pt-24 pb-3 text-sm text-white"
+          >
+            <ol className="container-x flex flex-wrap items-center gap-x-2 gap-y-1">
+              <li>
+                <LocalizedLink to="/" activeOptions={{ exact: true }} className="underline underline-offset-4 hover:text-accent">
+                  {breadcrumbLabel("/", lang)}
+                </LocalizedLink>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">{breadcrumbLabel(path, lang)}</li>
+            </ol>
+          </nav>
+        )}
         {children}
       </main>
       <Footer />

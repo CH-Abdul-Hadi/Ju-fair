@@ -27,6 +27,8 @@ export function Footer() {
               alt="JU Fair Global"
               width={93}
               height={64}
+              loading="lazy"
+              decoding="async"
               className="h-16 w-auto object-contain brightness-0 invert"
             />
           </div>
@@ -64,6 +66,11 @@ export function Footer() {
             <li>
               <LocalizedLink to="/services" className="hover:text-accent transition-colors">
                 {tx.links.services}
+              </LocalizedLink>
+            </li>
+            <li>
+              <LocalizedLink to="/upcoming-exhibitions" className="hover:text-accent transition-colors">
+                {tx.links.upcomingExhibitions}
               </LocalizedLink>
             </li>
             <li>

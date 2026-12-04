@@ -13,7 +13,8 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
   options: Options = {}
 ) {
   const ref = useRef<T>(null);
-  const [visible, setVisible] = useState(false);
+  // Server HTML and browsers without JavaScript must show the content.
+  const [visible, setVisible] = useState(true);
   const {
     threshold = 0.15,
     rootMargin = "0px 0px -60px 0px",
@@ -23,6 +24,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let obs: IntersectionObserver | null = null;
 
@@ -37,6 +39,9 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
     const frameId = requestAnimationFrame(() => {
       const currentEl = ref.current;
       if (!currentEl) return; // element unmounted during the frame — bail safely
+      // Animate only content that starts below the viewport, avoiding a flash
+      // and delayed paint for headings already visible when hydration finishes.
+      if (currentEl.getBoundingClientRect().top >= window.innerHeight) setVisible(false);
 
       obs = new IntersectionObserver(
         ([entry]) => {

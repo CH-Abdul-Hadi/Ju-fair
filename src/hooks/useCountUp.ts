@@ -9,7 +9,8 @@ export function useCountUp(
   duration = 1800,
   start = false
 ): number {
-  const [count, setCount] = useState(0);
+  // Render the published value during SSR; animation starts only in the browser.
+  const [count, setCount] = useState(target);
   const frameRef = useRef<number>(0);
 
   useEffect(() => {

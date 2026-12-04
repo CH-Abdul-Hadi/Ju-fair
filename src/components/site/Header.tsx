@@ -15,6 +15,7 @@ export function Header() {
     { to: "/", label: tx.home },
     { to: "/about", label: tx.about },
     { to: "/services", label: tx.services },
+    { to: "/upcoming-exhibitions", label: tx.upcomingExhibitions },
     { to: "/experience", label: tx.experience },
     { to: "/global-network", label: tx.globalNetwork },
     { to: "/contact", label: tx.contact },
@@ -79,9 +80,9 @@ export function Header() {
           isTransparent ? "opacity-0" : "opacity-100"
         }`}
       />
-      {/* container-x (not a wider bespoke width) so the logo and CTA line up
-          exactly with every page's content column. */}
-      <div className="container-x relative z-10 flex items-center justify-between h-full">
+      {/* The seven-link navigation needs more room than the page content column.
+          Use the drawer below 1400px so labels and actions never compete for space. */}
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-6 px-6 sm:px-10">
 
         {/* ── Logo ── */}
         <LocalizedLink
@@ -117,14 +118,14 @@ export function Header() {
         </LocalizedLink>
 
         {/* ── Desktop Nav Links ── */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label={tx.mainNav}>
+        <nav className="hidden min-[1400px]:flex shrink-0 items-center gap-1.5" aria-label={tx.mainNav}>
           {nav.map((n) => (
             <LocalizedLink
               key={n.to}
               to={n.to}
              
               className={`
-                relative px-3 py-2 text-[13px] font-medium tracking-wide rounded-md
+                relative whitespace-nowrap px-3 py-2 text-[13px] font-medium tracking-wide rounded-md
                 transition-colors duration-[var(--dur-nav)] ease-out-expo
                 after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
                 after:h-[2px] after:w-0 after:rounded-full
@@ -152,7 +153,7 @@ export function Header() {
         </nav>
 
         {/* ── Desktop Right: Language + CTA ── */}
-        <div className="hidden lg:flex items-center gap-4 shrink-0">
+        <div className="hidden min-[1400px]:flex items-center gap-4 shrink-0">
           <LanguageToggle
             lang={lang}
             setLang={setLang}
@@ -163,7 +164,7 @@ export function Header() {
             to="/partner"
            
             className={`
-              inline-flex items-center justify-center
+              inline-flex items-center justify-center whitespace-nowrap
               h-[38px] px-5 rounded-lg
               text-[13px] font-semibold tracking-wide
               transition-all duration-[var(--dur-nav)] ease-out-expo
@@ -180,7 +181,7 @@ export function Header() {
 
         {/* ── Mobile Hamburger ── */}
         <button
-          className={`lg:hidden relative z-10 p-2.5 rounded-lg transition-colors duration-[var(--dur-nav)] ease-out-expo ${
+          className={`min-[1400px]:hidden relative z-10 p-2.5 rounded-lg transition-colors duration-[var(--dur-nav)] ease-out-expo ${
             isTransparent
               ? "text-white hover:bg-white/10"
               : "text-slate-700 hover:bg-slate-100"
@@ -201,7 +202,7 @@ export function Header() {
           and from focus entirely, and React 19 supports it natively. */}
       <div
         inert={!open}
-        className={`lg:hidden absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl
+        className={`min-[1400px]:hidden absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl
           transition-all duration-300 ease-in-out origin-top overflow-hidden
           ${open ? "opacity-100 scale-y-100 pointer-events-auto" : "opacity-0 scale-y-95 pointer-events-none"}
         `}

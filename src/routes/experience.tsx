@@ -369,6 +369,22 @@ export function ExperiencePage() {
         </div>
       </section>
 
+      <section className="border-t border-border bg-surface py-10">
+        <div className="container-x max-w-4xl text-base leading-relaxed text-muted-foreground">
+          <p>
+            {lang === "cn" ? "计划下一场展会？了解我们的" : "Planning your next exhibition? Explore our "}
+            <LocalizedLink to="/services" className="font-semibold text-primary underline underline-offset-4">
+              {lang === "cn" ? "买家邀约与商贸配对服务" : "buyer recruitment and matchmaking services"}
+            </LocalizedLink>
+            {lang === "cn" ? "，以及" : " and our "}
+            <LocalizedLink to="/global-network" className="font-semibold text-primary underline underline-offset-4">
+              {lang === "cn" ? "全球买家网络覆盖范围" : "global buyer network coverage"}
+            </LocalizedLink>
+            {lang === "cn" ? "。" : "."}
+          </p>
+        </div>
+      </section>
+
       <Lightbox
         photos={gallery}
         index={openPhoto}

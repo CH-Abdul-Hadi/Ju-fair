@@ -7,6 +7,7 @@ const translations = {
       about: "About Us",
       services: "Our Services",
       experience: "Our Experience",
+      upcomingExhibitions: "Upcoming Exhibitions",
       globalNetwork: "Global Network",
       partner: "Become Our Partner",
       contact: "Contact Us",
@@ -33,6 +34,7 @@ const translations = {
         about: "About Us",
         services: "Our Services",
         experience: "Our Experience",
+        upcomingExhibitions: "Upcoming Exhibitions",
         partner: "Become Our Partner",
         contact: "Contact Us",
         faqs: "FAQs",
@@ -49,10 +51,10 @@ const translations = {
     home: {
       hero: {
         badge: "International Trade Partner",
-        headline: "Connecting Global Buyers with",
+        headline: "JU Fair Global - Connecting Global Buyers with",
         headlineAccent: "Trade Opportunities Worldwide",
         description:
-          "JU FAIR GLOBAL helps attract international buyers, organize business matchmaking, and create measurable trade results.",
+          "JU Fair Global helps attract international buyers, organize business matchmaking, and create measurable trade results.",
         btnPartner: "Become Our Partner",
         btnExplore: "Request Buyer Recruitment",
         stats: [
@@ -95,7 +97,7 @@ const translations = {
       },
       whyChoose: {
         eyebrow: "Advantages",
-        title: "Why Choose JU FAIR GLOBAL",
+        title: "Why Choose JU Fair Global",
         description:
           "Our proprietary methodology guarantees measurable trade outcomes for your events.",
         items: [
@@ -146,7 +148,7 @@ const translations = {
         eyebrow: "Trusted Worldwide",
         title: "Trusted by 3,000+ International Buyers",
         description:
-          "Join the top exhibitors and organizers who rely on JU FAIR GLOBAL for qualified buyer acquisition across every industry.",
+          "Join the top exhibitors and organizers who rely on JU Fair Global for qualified buyer acquisition across every industry.",
       },
       // Verifiable outcomes rather than testimonials. Each figure is the one
       // published in the matching case study on /experience, so the two pages
@@ -189,15 +191,15 @@ const translations = {
     about: {
       hero: {
         eyebrow: "About Us",
-        title: "JU FAIR GLOBAL",
+        title: "JU Fair Global",
         subtitle:
           "A Division of JU GLOBAL established in 2022, located in Shanghai, China.",
       },
       story: {
         eyebrow: "Company Background",
         title: "Building Bridges in Global Trade",
-        p1: "Founded as an exhibition services division, JU FAIR GLOBAL was built from extensive experience in international trade, logistics, sourcing, and cross-border business.",
-        p2: "We identified a critical challenge: Buyers and suppliers were not connecting effectively during trade events. Creating JU FAIR GLOBAL bridged this gap, offering structured recruitment, qualified matchmaking, and end-to-end event support.",
+        p1: "Founded as an exhibition services division, JU Fair Global was built from extensive experience in international trade, logistics, sourcing, and cross-border business.",
+        p2: "We identified a critical challenge: Buyers and suppliers were not connecting effectively during trade events. Creating JU Fair Global bridged this gap, offering structured recruitment, qualified matchmaking, and end-to-end event support.",
         missionStatement: "Transform exhibitions into long-term business opportunities.",
         highlights: [
           "Established 2022",
@@ -458,7 +460,7 @@ const translations = {
         selectHub: "View hub details",
       },
       hubs: {
-        shanghai: { label: "JU FAIR HQ (Shanghai)", region: "East Asia", buyers: "1,200+ Global Partners" },
+        shanghai: { label: "JU Fair Global HQ (Shanghai)", region: "East Asia", buyers: "1,200+ Global Partners" },
         frankfurt: { label: "Europe Hub (Frankfurt)", region: "Europe", buyers: "850+ Verified Buyers" },
         dubai: { label: "Middle East Hub (Dubai)", region: "Middle East", buyers: "600+ Verified Buyers" },
         newyork: { label: "North America Hub (New York)", region: "North America", buyers: "750+ Verified Buyers" },
@@ -502,7 +504,7 @@ const translations = {
         items: [
           {
             title: "International Representatives",
-            desc: "Represent JU FAIR GLOBAL in your local market. Earn recurring commissions while providing your clients access to premium global trade shows.",
+            desc: "Represent JU Fair Global in your local market. Earn recurring commissions while providing your clients access to premium global trade shows.",
           },
           {
             title: "Exhibition Organizers",
@@ -519,7 +521,7 @@ const translations = {
         eyebrow: "Why Partner",
         title: "Partnership Opportunities",
         description:
-          "What you can expect when you join the JU FAIR GLOBAL network.",
+          "What you can expect when you join the JU Fair Global network.",
         items: [
           {
             t: "For Representatives",
@@ -589,7 +591,7 @@ const translations = {
         sending: "Sending…",
         success: {
           title: "Message Sent!",
-          desc: "Thank you for contacting JU FAIR GLOBAL. Our international trade team will review your message and get back to you within one business day.",
+          desc: "Thank you for contacting JU Fair Global. Our international trade team will review your message and get back to you within one business day.",
           btnServices: "Our Services",
           btnHome: "Back Home",
         },
@@ -771,7 +773,7 @@ const translations = {
           {
             h: "Who we are",
             p: [
-              "JU FAIR GLOBAL is the exhibition services division of JU GLOBAL, based in Shanghai, China. For any question about this policy, or about data we hold, write to info@jufairglobal.com.",
+              "JU Fair Global is the exhibition services division of JU GLOBAL, based in Shanghai, China. For any question about this policy, or about data we hold, write to info@jufairglobal.com.",
             ],
           },
           {
@@ -889,7 +891,7 @@ const translations = {
           {
             h: "Intellectual property",
             p: [
-              "The text, layout, photography, logos and marks on this website belong to JU FAIR GLOBAL or are used with permission. You are welcome to read the site and share links to it. Republishing the content, or using our name or marks to present yourself as us or as our appointed agent, requires our written permission.",
+              "The text, layout, photography, logos and marks on this website belong to JU Fair Global or are used with permission. You are welcome to read the site and share links to it. Republishing the content, or using our name or marks to present yourself as us or as our appointed agent, requires our written permission.",
               "Third-party names, including exhibition and trade fair names, remain the property of their owners and appear here only to describe work we have done.",
             ],
           },
@@ -948,6 +950,7 @@ const translations = {
       about: "关于我们",
       services: "服务项目",
       experience: "成功案例",
+      upcomingExhibitions: "即将举办的展会",
       globalNetwork: "全球网络",
       partner: "成为合作伙伴",
       contact: "联系我们",
@@ -974,6 +977,7 @@ const translations = {
         about: "关于我们",
         services: "服务项目",
         experience: "成功案例",
+        upcomingExhibitions: "即将举办的展会",
         partner: "成为合作伙伴",
         contact: "联系我们",
         faqs: "常见问题",
@@ -990,10 +994,10 @@ const translations = {
     home: {
       hero: {
         badge: "国际贸易伙伴",
-        headline: "连接全球买家与",
+        headline: "JU Fair Global - 连接全球买家与",
         headlineAccent: "全球贸易商机",
         description:
-          "JU FAIR GLOBAL 致力于帮助：吸引国际买家、组织商务配对以及创造可量化的贸易成果。",
+          "JU Fair Global 致力于帮助：吸引国际买家、组织商务配对以及创造可量化的贸易成果。",
         btnPartner: "成为合作伙伴",
         btnExplore: "申请买家招募",
         stats: [
@@ -1036,7 +1040,7 @@ const translations = {
       },
       whyChoose: {
         eyebrow: "核心优势",
-        title: "为什么选择 JU FAIR GLOBAL",
+        title: "为什么选择 JU Fair Global",
         description: "我们的专有方法论，确保您的展会获得可量化的贸易成果。",
         items: [
           {
@@ -1085,7 +1089,7 @@ const translations = {
         eyebrow: "全球信赖",
         title: "超过3,000位国际买家的信赖之选",
         description:
-          "加入依赖 JU FAIR GLOBAL 进行优质买家获取的顶级参展商与展会组织者行列。",
+          "加入依赖 JU Fair Global 进行优质买家获取的顶级参展商与展会组织者行列。",
       },
       // 以可核实的成果替代客户评价，数字与「成功案例」页面完全一致。
       proof: {
@@ -1126,14 +1130,14 @@ const translations = {
     about: {
       hero: {
         eyebrow: "关于我们",
-        title: "JU FAIR GLOBAL",
+        title: "JU Fair Global",
         subtitle: "JU GLOBAL旗下展览服务部门，成立于2022年，总部位于中国上海。",
       },
       story: {
         eyebrow: "公司背景",
         title: "架构全球贸易的桥梁",
-        p1: "作为展览服务部门创立，JU FAIR GLOBAL深植于国际贸易、物流、采购及跨境商业领域的丰富经验。",
-        p2: "我们发现了一个关键痛点：买家与供应商在展会期间无法有效对接。我们创建 JU FAIR GLOBAL 弥合这一差距，提供结构化招募、合格配对以及端到端活动支持。",
+        p1: "作为展览服务部门创立，JU Fair Global深植于国际贸易、物流、采购及跨境商业领域的丰富经验。",
+        p2: "我们发现了一个关键痛点：买家与供应商在展会期间无法有效对接。我们创建 JU Fair Global 弥合这一差距，提供结构化招募、合格配对以及端到端活动支持。",
         missionStatement: "将展会转化为长期商业机会。",
         highlights: [
           "成立于2022年",
@@ -1388,7 +1392,7 @@ const translations = {
         selectHub: "查看枢纽详情",
       },
       hubs: {
-        shanghai: { label: "JU FAIR 总部（上海）", region: "东亚", buyers: "1,200+ 全球合作伙伴" },
+        shanghai: { label: "JU Fair Global 总部（上海）", region: "东亚", buyers: "1,200+ 全球合作伙伴" },
         frankfurt: { label: "欧洲枢纽（法兰克福）", region: "欧洲", buyers: "850+ 认证买家" },
         dubai: { label: "中东枢纽（迪拜）", region: "中东", buyers: "600+ 认证买家" },
         newyork: { label: "北美枢纽（纽约）", region: "北美洲", buyers: "750+ 认证买家" },
@@ -1429,7 +1433,7 @@ const translations = {
         items: [
           {
             title: "国际代理商",
-            desc: "在您的本地市场代理 JU FAIR GLOBAL，赚取持续佣金，同时为您的客户提供优质全球展会的准入资格。",
+            desc: "在您的本地市场代理 JU Fair Global，赚取持续佣金，同时为您的客户提供优质全球展会的准入资格。",
           },
           {
             title: "展会组织者",
@@ -1445,7 +1449,7 @@ const translations = {
       benefits: {
         eyebrow: "合作优势",
         title: "合作伙伴机遇",
-        description: "加入 JU FAIR GLOBAL 网络后，您可以期待获得的支持与回报。",
+        description: "加入 JU Fair Global 网络后，您可以期待获得的支持与回报。",
         items: [
           {
             t: "代理商专属",
@@ -1512,7 +1516,7 @@ const translations = {
         sending: "发送中……",
         success: {
           title: "消息已发送！",
-          desc: "感谢您联系 JU FAIR GLOBAL。我们的国际贸易团队将审阅您的消息，并在一个工作日内回复您。",
+          desc: "感谢您联系 JU Fair Global。我们的国际贸易团队将审阅您的消息，并在一个工作日内回复您。",
           btnServices: "查看服务",
           btnHome: "返回首页",
         },
@@ -1693,7 +1697,7 @@ const translations = {
           {
             h: "我们是谁",
             p: [
-              "JU FAIR GLOBAL 是 JU GLOBAL 旗下的展会服务部门，位于中国上海。如对本政策或我们持有的数据有任何疑问，请发送邮件至 info@jufairglobal.com。",
+              "JU Fair Global 是 JU GLOBAL 旗下的展会服务部门，位于中国上海。如对本政策或我们持有的数据有任何疑问，请发送邮件至 info@jufairglobal.com。",
             ],
           },
           {
@@ -1806,7 +1810,7 @@ const translations = {
           {
             h: "知识产权",
             p: [
-              "本网站的文字、版式、图片、标识与商标归 JU FAIR GLOBAL 所有，或经授权使用。欢迎您阅读本站并分享本站链接。若需转载网站内容，或使用我们的名称与标识对外表明自身为本公司或本公司授权代理，须事先取得我们的书面许可。",
+              "本网站的文字、版式、图片、标识与商标归 JU Fair Global 所有，或经授权使用。欢迎您阅读本站并分享本站链接。若需转载网站内容，或使用我们的名称与标识对外表明自身为本公司或本公司授权代理，须事先取得我们的书面许可。",
               "展会名称等第三方名称仍归其各自所有者所有，本站引用仅用于说明我们已完成的工作。",
             ],
           },

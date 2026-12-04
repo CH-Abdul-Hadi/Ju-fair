@@ -42,13 +42,17 @@ function NotFoundComponent() {
           >
             {tx.goHome}
           </LocalizedLink>
+          <div className="mt-4 flex justify-center gap-6">
+            <LocalizedLink to="/services" className="text-primary underline">{t(lang).nav.services}</LocalizedLink>
+            <LocalizedLink to="/contact" className="text-primary underline">{t(lang).nav.contact}</LocalizedLink>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -115,7 +119,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       // Fonts are self-hosted — see the @font-face block at the top of
       // styles.css for why. No preconnect to fonts.googleapis.com is needed

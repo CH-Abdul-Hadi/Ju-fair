@@ -37,11 +37,11 @@ export const Route = createFileRoute("/")({
 // Real partner/exhibition marks from public/logos (these replaced five
 // repeated copies of favicon.png, which read as a broken image loop).
 const trustLogos = [
-  { name: "Canton Fair", src: "/logos/cantonFair.png" },
-  { name: "Hannover Messe", src: "/logos/hm_logo_col.png", square: true },
-  { name: "bauma", src: "/logos/bauma-logo.svg" },
-  { name: "Gulfood", src: "/logos/Gulfood.png" },
-  { name: "GFU — Home of IFA", src: "/logos/GFU.png" },
+  { name: "Canton Fair", src: "/logos/cantonFair.png", width: 425, height: 128 },
+  { name: "Hannover Messe", src: "/logos/hm_logo_col.png", width: 170, height: 170, square: true },
+  { name: "bauma", src: "/logos/bauma-logo.svg", width: 300, height: 89 },
+  { name: "Gulfood", src: "/logos/Gulfood.png", width: 197, height: 128 },
+  { name: "GFU — Home of IFA", src: "/logos/GFU.png", width: 443, height: 128 },
 ];
 
 const serviceIcons = [Handshake, Building2, LineChart];
@@ -230,21 +230,7 @@ export function Home() {
                         to="/services"
                         className="mt-6 inline-flex items-center gap-1.5 text-accent-text text-[14px] font-semibold hover:gap-2.5 transition-all duration-200"
                       >
-                        {/*
-                          Three cards each rendered a bare "Read more", which is
-                          three identical entries in a screen reader's link list
-                          and three identical anchor texts pointing at
-                          /services — anchor text is a ranking signal, and
-                          "Read more" describes nothing.
-
-                          The service name goes in an sr-only span rather than
-                          an aria-label: sr-only text is part of the link's text
-                          content, so it fixes the anchor text as well as the
-                          accessible name. An aria-label fixes only the latter,
-                          which is why Lighthouse's link-text audit ignores it.
-                        */}
-                        {tx.services.readMore}
-                        <span className="sr-only"> — {s.title}</span>
+                        {s.title}
                         <ArrowRight size={14} />
                       </LocalizedLink>
                     </div>
@@ -407,8 +393,8 @@ export function Home() {
                     <img
                       src={logo.src}
                       alt={logo.name}
-                      width={160}
-                      height={40}
+                      width={logo.width}
+                      height={logo.height}
                       loading="lazy"
                       decoding="async"
                       // A square mark rendered to the same height as a wide
