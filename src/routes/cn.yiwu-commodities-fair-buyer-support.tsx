@@ -5,9 +5,9 @@
  * through useLanguage(), which resolves the language from this path.
  */
 import { createFileRoute } from "@tanstack/react-router";
-import { YiwuPage } from "./yiwu-commodities-fair-buyer-support";
-import { seoHead } from "@/lib/seo";
-import { redirectLegacyLang } from "@/lib/langRedirect";
+import { YiwuPage } from "@/components/pages/yiwu-commodities-fair-buyer-support";
+import { seoHead } from "@/lib/seo/seo";
+import { redirectLegacyLang } from "@/lib/i18n/langRedirect";
 
 export const Route = createFileRoute("/cn/yiwu-commodities-fair-buyer-support")({
   beforeLoad: ({ search }) => redirectLegacyLang("/yiwu-commodities-fair-buyer-support", search),

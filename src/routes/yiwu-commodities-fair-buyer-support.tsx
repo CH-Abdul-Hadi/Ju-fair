@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ExhibitionPage } from "@/components/site/ExhibitionPage";
-import { seoHead } from "@/lib/seo";
-import { redirectLegacyLang } from "@/lib/langRedirect";
+import { YiwuPage } from "@/components/pages/yiwu-commodities-fair-buyer-support";
+import { seoHead } from "@/lib/seo/seo";
+import { redirectLegacyLang } from "@/lib/i18n/langRedirect";
 
 export const Route = createFileRoute("/yiwu-commodities-fair-buyer-support")({
   // Language is the path now, so this route is unconditionally English.
@@ -9,7 +9,3 @@ export const Route = createFileRoute("/yiwu-commodities-fair-buyer-support")({
   head: () => seoHead("/yiwu-commodities-fair-buyer-support", "en"),
   component: YiwuPage,
 });
-
-export function YiwuPage() {
-  return <ExhibitionPage index={2} />;
-}

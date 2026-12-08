@@ -1,7 +1,7 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useCallback } from "react";
 import { type Lang } from "../translations";
-import { langFromPathname, localizedPath, stripLang } from "@/lib/paths";
+import { langFromPathname, localizedPath, stripLang } from "@/lib/i18n/paths";
 
 /**
  * Returns the current language and a setter.

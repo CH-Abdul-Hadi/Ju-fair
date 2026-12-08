@@ -11,10 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AgritechChina2027RouteImport } from './routes/agritech-china-2027'
 import { Route as CantonFairBuyerRecruitmentRouteImport } from './routes/canton-fair-buyer-recruitment'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as Edrr2027RouteImport } from './routes/edrr-2027'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as GlobalDataWeek2027RouteImport } from './routes/global-data-week-2027'
 import { Route as GlobalNetworkRouteImport } from './routes/global-network'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -25,10 +28,13 @@ import { Route as UpcomingExhibitionsRouteImport } from './routes/upcoming-exhib
 import { Route as YiwuCommoditiesFairBuyerSupportRouteImport } from './routes/yiwu-commodities-fair-buyer-support'
 import { Route as CnIndexRouteImport } from './routes/cn.index'
 import { Route as CnAboutRouteImport } from './routes/cn.about'
+import { Route as CnAgritechChina2027RouteImport } from './routes/cn.agritech-china-2027'
 import { Route as CnCantonFairBuyerRecruitmentRouteImport } from './routes/cn.canton-fair-buyer-recruitment'
 import { Route as CnContactRouteImport } from './routes/cn.contact'
+import { Route as CnEdrr2027RouteImport } from './routes/cn.edrr-2027'
 import { Route as CnExperienceRouteImport } from './routes/cn.experience'
 import { Route as CnFaqsRouteImport } from './routes/cn.faqs'
+import { Route as CnGlobalDataWeek2027RouteImport } from './routes/cn.global-data-week-2027'
 import { Route as CnGlobalNetworkRouteImport } from './routes/cn.global-network'
 import { Route as CnPartnerRouteImport } from './routes/cn.partner'
 import { Route as CnPrivacyRouteImport } from './routes/cn.privacy'
@@ -48,6 +54,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgritechChina2027Route = AgritechChina2027RouteImport.update({
+  id: '/agritech-china-2027',
+  path: '/agritech-china-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CantonFairBuyerRecruitmentRoute =
   CantonFairBuyerRecruitmentRouteImport.update({
     id: '/canton-fair-buyer-recruitment',
@@ -59,6 +70,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Edrr2027Route = Edrr2027RouteImport.update({
+  id: '/edrr-2027',
+  path: '/edrr-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExperienceRoute = ExperienceRouteImport.update({
   id: '/experience',
   path: '/experience',
@@ -67,6 +83,11 @@ const ExperienceRoute = ExperienceRouteImport.update({
 const FaqsRoute = FaqsRouteImport.update({
   id: '/faqs',
   path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlobalDataWeek2027Route = GlobalDataWeek2027RouteImport.update({
+  id: '/global-data-week-2027',
+  path: '/global-data-week-2027',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlobalNetworkRoute = GlobalNetworkRouteImport.update({
@@ -120,6 +141,11 @@ const CnAboutRoute = CnAboutRouteImport.update({
   path: '/cn/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CnAgritechChina2027Route = CnAgritechChina2027RouteImport.update({
+  id: '/cn/agritech-china-2027',
+  path: '/cn/agritech-china-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CnCantonFairBuyerRecruitmentRoute =
   CnCantonFairBuyerRecruitmentRouteImport.update({
     id: '/cn/canton-fair-buyer-recruitment',
@@ -131,6 +157,11 @@ const CnContactRoute = CnContactRouteImport.update({
   path: '/cn/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CnEdrr2027Route = CnEdrr2027RouteImport.update({
+  id: '/cn/edrr-2027',
+  path: '/cn/edrr-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CnExperienceRoute = CnExperienceRouteImport.update({
   id: '/cn/experience',
   path: '/cn/experience',
@@ -139,6 +170,11 @@ const CnExperienceRoute = CnExperienceRouteImport.update({
 const CnFaqsRoute = CnFaqsRouteImport.update({
   id: '/cn/faqs',
   path: '/cn/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CnGlobalDataWeek2027Route = CnGlobalDataWeek2027RouteImport.update({
+  id: '/cn/global-data-week-2027',
+  path: '/cn/global-data-week-2027',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CnGlobalNetworkRoute = CnGlobalNetworkRouteImport.update({
@@ -187,10 +223,13 @@ const CnYiwuCommoditiesFairBuyerSupportRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agritech-china-2027': typeof AgritechChina2027Route
   '/canton-fair-buyer-recruitment': typeof CantonFairBuyerRecruitmentRoute
   '/contact': typeof ContactRoute
+  '/edrr-2027': typeof Edrr2027Route
   '/experience': typeof ExperienceRoute
   '/faqs': typeof FaqsRoute
+  '/global-data-week-2027': typeof GlobalDataWeek2027Route
   '/global-network': typeof GlobalNetworkRoute
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
@@ -200,10 +239,13 @@ export interface FileRoutesByFullPath {
   '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
   '/cn/about': typeof CnAboutRoute
+  '/cn/agritech-china-2027': typeof CnAgritechChina2027Route
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
   '/cn/contact': typeof CnContactRoute
+  '/cn/edrr-2027': typeof CnEdrr2027Route
   '/cn/experience': typeof CnExperienceRoute
   '/cn/faqs': typeof CnFaqsRoute
+  '/cn/global-data-week-2027': typeof CnGlobalDataWeek2027Route
   '/cn/global-network': typeof CnGlobalNetworkRoute
   '/cn/partner': typeof CnPartnerRoute
   '/cn/privacy': typeof CnPrivacyRoute
@@ -217,10 +259,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agritech-china-2027': typeof AgritechChina2027Route
   '/canton-fair-buyer-recruitment': typeof CantonFairBuyerRecruitmentRoute
   '/contact': typeof ContactRoute
+  '/edrr-2027': typeof Edrr2027Route
   '/experience': typeof ExperienceRoute
   '/faqs': typeof FaqsRoute
+  '/global-data-week-2027': typeof GlobalDataWeek2027Route
   '/global-network': typeof GlobalNetworkRoute
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
@@ -230,10 +275,13 @@ export interface FileRoutesByTo {
   '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
   '/cn/about': typeof CnAboutRoute
+  '/cn/agritech-china-2027': typeof CnAgritechChina2027Route
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
   '/cn/contact': typeof CnContactRoute
+  '/cn/edrr-2027': typeof CnEdrr2027Route
   '/cn/experience': typeof CnExperienceRoute
   '/cn/faqs': typeof CnFaqsRoute
+  '/cn/global-data-week-2027': typeof CnGlobalDataWeek2027Route
   '/cn/global-network': typeof CnGlobalNetworkRoute
   '/cn/partner': typeof CnPartnerRoute
   '/cn/privacy': typeof CnPrivacyRoute
@@ -248,10 +296,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agritech-china-2027': typeof AgritechChina2027Route
   '/canton-fair-buyer-recruitment': typeof CantonFairBuyerRecruitmentRoute
   '/contact': typeof ContactRoute
+  '/edrr-2027': typeof Edrr2027Route
   '/experience': typeof ExperienceRoute
   '/faqs': typeof FaqsRoute
+  '/global-data-week-2027': typeof GlobalDataWeek2027Route
   '/global-network': typeof GlobalNetworkRoute
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
@@ -261,10 +312,13 @@ export interface FileRoutesById {
   '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
   '/cn/about': typeof CnAboutRoute
+  '/cn/agritech-china-2027': typeof CnAgritechChina2027Route
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
   '/cn/contact': typeof CnContactRoute
+  '/cn/edrr-2027': typeof CnEdrr2027Route
   '/cn/experience': typeof CnExperienceRoute
   '/cn/faqs': typeof CnFaqsRoute
+  '/cn/global-data-week-2027': typeof CnGlobalDataWeek2027Route
   '/cn/global-network': typeof CnGlobalNetworkRoute
   '/cn/partner': typeof CnPartnerRoute
   '/cn/privacy': typeof CnPrivacyRoute
@@ -280,10 +334,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/agritech-china-2027'
     | '/canton-fair-buyer-recruitment'
     | '/contact'
+    | '/edrr-2027'
     | '/experience'
     | '/faqs'
+    | '/global-data-week-2027'
     | '/global-network'
     | '/partner'
     | '/privacy'
@@ -293,10 +350,13 @@ export interface FileRouteTypes {
     | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
     | '/cn/about'
+    | '/cn/agritech-china-2027'
     | '/cn/canton-fair-buyer-recruitment'
     | '/cn/contact'
+    | '/cn/edrr-2027'
     | '/cn/experience'
     | '/cn/faqs'
+    | '/cn/global-data-week-2027'
     | '/cn/global-network'
     | '/cn/partner'
     | '/cn/privacy'
@@ -310,10 +370,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/agritech-china-2027'
     | '/canton-fair-buyer-recruitment'
     | '/contact'
+    | '/edrr-2027'
     | '/experience'
     | '/faqs'
+    | '/global-data-week-2027'
     | '/global-network'
     | '/partner'
     | '/privacy'
@@ -323,10 +386,13 @@ export interface FileRouteTypes {
     | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
     | '/cn/about'
+    | '/cn/agritech-china-2027'
     | '/cn/canton-fair-buyer-recruitment'
     | '/cn/contact'
+    | '/cn/edrr-2027'
     | '/cn/experience'
     | '/cn/faqs'
+    | '/cn/global-data-week-2027'
     | '/cn/global-network'
     | '/cn/partner'
     | '/cn/privacy'
@@ -340,10 +406,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/agritech-china-2027'
     | '/canton-fair-buyer-recruitment'
     | '/contact'
+    | '/edrr-2027'
     | '/experience'
     | '/faqs'
+    | '/global-data-week-2027'
     | '/global-network'
     | '/partner'
     | '/privacy'
@@ -353,10 +422,13 @@ export interface FileRouteTypes {
     | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
     | '/cn/about'
+    | '/cn/agritech-china-2027'
     | '/cn/canton-fair-buyer-recruitment'
     | '/cn/contact'
+    | '/cn/edrr-2027'
     | '/cn/experience'
     | '/cn/faqs'
+    | '/cn/global-data-week-2027'
     | '/cn/global-network'
     | '/cn/partner'
     | '/cn/privacy'
@@ -371,10 +443,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AgritechChina2027Route: typeof AgritechChina2027Route
   CantonFairBuyerRecruitmentRoute: typeof CantonFairBuyerRecruitmentRoute
   ContactRoute: typeof ContactRoute
+  Edrr2027Route: typeof Edrr2027Route
   ExperienceRoute: typeof ExperienceRoute
   FaqsRoute: typeof FaqsRoute
+  GlobalDataWeek2027Route: typeof GlobalDataWeek2027Route
   GlobalNetworkRoute: typeof GlobalNetworkRoute
   PartnerRoute: typeof PartnerRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -384,10 +459,13 @@ export interface RootRouteChildren {
   UpcomingExhibitionsRoute: typeof UpcomingExhibitionsRoute
   YiwuCommoditiesFairBuyerSupportRoute: typeof YiwuCommoditiesFairBuyerSupportRoute
   CnAboutRoute: typeof CnAboutRoute
+  CnAgritechChina2027Route: typeof CnAgritechChina2027Route
   CnCantonFairBuyerRecruitmentRoute: typeof CnCantonFairBuyerRecruitmentRoute
   CnContactRoute: typeof CnContactRoute
+  CnEdrr2027Route: typeof CnEdrr2027Route
   CnExperienceRoute: typeof CnExperienceRoute
   CnFaqsRoute: typeof CnFaqsRoute
+  CnGlobalDataWeek2027Route: typeof CnGlobalDataWeek2027Route
   CnGlobalNetworkRoute: typeof CnGlobalNetworkRoute
   CnPartnerRoute: typeof CnPartnerRoute
   CnPrivacyRoute: typeof CnPrivacyRoute
@@ -415,6 +493,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agritech-china-2027': {
+      id: '/agritech-china-2027'
+      path: '/agritech-china-2027'
+      fullPath: '/agritech-china-2027'
+      preLoaderRoute: typeof AgritechChina2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/canton-fair-buyer-recruitment': {
       id: '/canton-fair-buyer-recruitment'
       path: '/canton-fair-buyer-recruitment'
@@ -429,6 +514,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/edrr-2027': {
+      id: '/edrr-2027'
+      path: '/edrr-2027'
+      fullPath: '/edrr-2027'
+      preLoaderRoute: typeof Edrr2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/experience': {
       id: '/experience'
       path: '/experience'
@@ -441,6 +533,13 @@ declare module '@tanstack/react-router' {
       path: '/faqs'
       fullPath: '/faqs'
       preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/global-data-week-2027': {
+      id: '/global-data-week-2027'
+      path: '/global-data-week-2027'
+      fullPath: '/global-data-week-2027'
+      preLoaderRoute: typeof GlobalDataWeek2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/global-network': {
@@ -513,6 +612,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CnAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cn/agritech-china-2027': {
+      id: '/cn/agritech-china-2027'
+      path: '/cn/agritech-china-2027'
+      fullPath: '/cn/agritech-china-2027'
+      preLoaderRoute: typeof CnAgritechChina2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cn/canton-fair-buyer-recruitment': {
       id: '/cn/canton-fair-buyer-recruitment'
       path: '/cn/canton-fair-buyer-recruitment'
@@ -527,6 +633,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CnContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cn/edrr-2027': {
+      id: '/cn/edrr-2027'
+      path: '/cn/edrr-2027'
+      fullPath: '/cn/edrr-2027'
+      preLoaderRoute: typeof CnEdrr2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cn/experience': {
       id: '/cn/experience'
       path: '/cn/experience'
@@ -539,6 +652,13 @@ declare module '@tanstack/react-router' {
       path: '/cn/faqs'
       fullPath: '/cn/faqs'
       preLoaderRoute: typeof CnFaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/global-data-week-2027': {
+      id: '/cn/global-data-week-2027'
+      path: '/cn/global-data-week-2027'
+      fullPath: '/cn/global-data-week-2027'
+      preLoaderRoute: typeof CnGlobalDataWeek2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cn/global-network': {
@@ -603,10 +723,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AgritechChina2027Route: AgritechChina2027Route,
   CantonFairBuyerRecruitmentRoute: CantonFairBuyerRecruitmentRoute,
   ContactRoute: ContactRoute,
+  Edrr2027Route: Edrr2027Route,
   ExperienceRoute: ExperienceRoute,
   FaqsRoute: FaqsRoute,
+  GlobalDataWeek2027Route: GlobalDataWeek2027Route,
   GlobalNetworkRoute: GlobalNetworkRoute,
   PartnerRoute: PartnerRoute,
   PrivacyRoute: PrivacyRoute,
@@ -616,10 +739,13 @@ const rootRouteChildren: RootRouteChildren = {
   UpcomingExhibitionsRoute: UpcomingExhibitionsRoute,
   YiwuCommoditiesFairBuyerSupportRoute: YiwuCommoditiesFairBuyerSupportRoute,
   CnAboutRoute: CnAboutRoute,
+  CnAgritechChina2027Route: CnAgritechChina2027Route,
   CnCantonFairBuyerRecruitmentRoute: CnCantonFairBuyerRecruitmentRoute,
   CnContactRoute: CnContactRoute,
+  CnEdrr2027Route: CnEdrr2027Route,
   CnExperienceRoute: CnExperienceRoute,
   CnFaqsRoute: CnFaqsRoute,
+  CnGlobalDataWeek2027Route: CnGlobalDataWeek2027Route,
   CnGlobalNetworkRoute: CnGlobalNetworkRoute,
   CnPartnerRoute: CnPartnerRoute,
   CnPrivacyRoute: CnPrivacyRoute,

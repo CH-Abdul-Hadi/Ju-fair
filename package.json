@@ -5,10 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "node scripts/generate-sitemap.mjs && vite build",
+    "build": "node scripts/generate-sitemap.mjs && vite build && node scripts/check-performance-budget.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
+    "performance:budget": "node scripts/check-performance-budget.mjs",
+    "performance:measure": "node scripts/performance/measure.mjs",
+    "performance:check": "node scripts/performance/check.mjs",
+    "performance:report": "node scripts/performance/report.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

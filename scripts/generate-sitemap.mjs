@@ -1,5 +1,5 @@
 /**
- * Generates public/sitemap.xml from the single route list in src/lib/paths.ts.
+ * Generates public/sitemap.xml from the single route list in src/lib/i18n/paths.ts.
  *
  * Written as a script rather than a hand-maintained XML file so the sitemap can
  * never drift out of sync with the routes — a stale sitemap advertising a dead
@@ -17,16 +17,16 @@ const root = resolve(here, "..");
 
 // Read the constants straight out of the TS source so there is exactly one
 // place that defines the origin and the route list.
-const src = readFileSync(resolve(root, "src/lib/paths.ts"), "utf8");
+const src = readFileSync(resolve(root, "src/lib/i18n/paths.ts"), "utf8");
 
 const siteUrl = /export const SITE_URL = "([^"]+)"/.exec(src)?.[1];
-if (!siteUrl) throw new Error("Could not read SITE_URL from src/lib/paths.ts");
+if (!siteUrl) throw new Error("Could not read SITE_URL from src/lib/i18n/paths.ts");
 
 const cnPrefix = /export const CN_PREFIX = "([^"]+)"/.exec(src)?.[1];
-if (!cnPrefix) throw new Error("Could not read CN_PREFIX from src/lib/paths.ts");
+if (!cnPrefix) throw new Error("Could not read CN_PREFIX from src/lib/i18n/paths.ts");
 
 const routesBlock = /export const ROUTES = \[([\s\S]*?)\] as const;/.exec(src)?.[1];
-if (!routesBlock) throw new Error("Could not read ROUTES from src/lib/paths.ts");
+if (!routesBlock) throw new Error("Could not read ROUTES from src/lib/i18n/paths.ts");
 const routes = [...routesBlock.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 
 // ROUTES spreads EXHIBITION_ROUTES rather than listing those paths inline, so
@@ -48,13 +48,13 @@ if (unknownSpread) {
   );
 }
 
-/** Mirrors localizedPath() in src/lib/paths.ts. */
+/** Mirrors localizedPath() in src/lib/i18n/paths.ts. */
 const localized = (path, lang) => {
   if (lang === "en") return path;
   return path === "/" ? cnPrefix : cnPrefix + path;
 };
 
-/** Mirrors absoluteUrl() in src/lib/paths.ts. */
+/** Mirrors absoluteUrl() in src/lib/i18n/paths.ts. */
 const url = (path, lang = "en") => {
   const p = localized(path, lang);
   return `${siteUrl}${p === "/" ? "/" : p}`;

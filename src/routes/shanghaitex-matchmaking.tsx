@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ExhibitionPage } from "@/components/site/ExhibitionPage";
-import { seoHead } from "@/lib/seo";
-import { redirectLegacyLang } from "@/lib/langRedirect";
+import { ShanghaitexPage } from "@/components/pages/shanghaitex-matchmaking";
+import { seoHead } from "@/lib/seo/seo";
+import { redirectLegacyLang } from "@/lib/i18n/langRedirect";
 
 export const Route = createFileRoute("/shanghaitex-matchmaking")({
   // Language is the path now, so this route is unconditionally English.
@@ -9,7 +9,3 @@ export const Route = createFileRoute("/shanghaitex-matchmaking")({
   head: () => seoHead("/shanghaitex-matchmaking", "en"),
   component: ShanghaitexPage,
 });
-
-export function ShanghaitexPage() {
-  return <ExhibitionPage index={1} />;
-}

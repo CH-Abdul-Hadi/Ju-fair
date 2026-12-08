@@ -1,28 +1,26 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
+import { Outlet, createRootRoute, useRouter, HeadContent, Scripts } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { z } from "zod";
 
-import { LocalizedLink } from "@/components/site/LocalizedLink";
-import { langFromPathname } from "@/lib/paths";
-import { verificationMeta } from "@/lib/verification";
+import { LocalizedLink } from "@/components/navigation/LocalizedLink";
+import { langFromPathname } from "@/lib/i18n/paths";
+import { verificationMeta } from "@/lib/seo/verification";
 import { analyticsScripts } from "@/lib/analytics";
+import { imageManifest } from "@/lib/content/image-manifest";
 
-import appCss from "../styles.css?url";
+import "../styles.css";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { useLanguage } from "../hooks/useLanguage";
 import { t } from "../translations";
 
-const searchSchema = z.object({
-  lang: z.enum(["en", "cn"]).optional(),
-});
+// This is the only search field the root accepts. Keep its optional enum
+// validation here without shipping a schema library on every page.
+function validateSearch(search: Record<string, unknown>): { lang?: "en" | "cn" } {
+  const lang = search.lang;
+  if (lang === undefined) return {};
+  if (lang === "en" || lang === "cn") return { lang };
+  throw new Error('Invalid language parameter: expected "en" or "cn".');
+}
 
 function NotFoundComponent() {
   const { lang } = useLanguage();
@@ -37,14 +35,18 @@ function NotFoundComponent() {
         <div className="mt-6">
           <LocalizedLink
             to="/"
-           
+
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             {tx.goHome}
           </LocalizedLink>
           <div className="mt-4 flex justify-center gap-6">
-            <LocalizedLink to="/services" className="text-primary underline">{t(lang).nav.services}</LocalizedLink>
-            <LocalizedLink to="/contact" className="text-primary underline">{t(lang).nav.contact}</LocalizedLink>
+            <LocalizedLink to="/services" className="text-primary underline">
+              {t(lang).nav.services}
+            </LocalizedLink>
+            <LocalizedLink to="/contact" className="text-primary underline">
+              {t(lang).nav.contact}
+            </LocalizedLink>
           </div>
         </div>
       </div>
@@ -90,8 +92,8 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  validateSearch: searchSchema,
+export const Route = createRootRoute({
+  validateSearch,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -114,11 +116,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
       },
       // Search-console ownership tags. Emits nothing until a token is filled
-      // in — see src/lib/verification.ts for where each one comes from.
+      // in — see src/lib/seo/verification.ts for where each one comes from.
       ...verificationMeta(),
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/webp",
+        imageSrcSet: imageManifest["/logo_white.png"].webp,
+        imageSizes: "140px",
+      },
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
@@ -199,7 +207,6 @@ function LangSync() {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   // Prevent the browser from trying to restore old scroll positions on navigation.
@@ -224,7 +231,7 @@ function RootComponent() {
   }, [pathname]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <LangSync />
       {/* Key on pathname so React fully unmounts/remounts content on navigation */}
       <div
@@ -234,6 +241,6 @@ function RootComponent() {
       >
         <Outlet />
       </div>
-    </QueryClientProvider>
+    </>
   );
 }

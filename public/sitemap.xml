@@ -69,6 +69,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/upcoming-exhibitions" />
   </url>
   <url>
+    <loc>https://www.jufairglobal.com/edrr-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jufairglobal.com/edrr-2027" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.jufairglobal.com/cn/edrr-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/edrr-2027" />
+  </url>
+  <url>
+    <loc>https://www.jufairglobal.com/cn/edrr-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jufairglobal.com/edrr-2027" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.jufairglobal.com/cn/edrr-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/edrr-2027" />
+  </url>
+  <url>
+    <loc>https://www.jufairglobal.com/global-data-week-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jufairglobal.com/global-data-week-2027" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.jufairglobal.com/cn/global-data-week-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/global-data-week-2027" />
+  </url>
+  <url>
+    <loc>https://www.jufairglobal.com/cn/global-data-week-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jufairglobal.com/global-data-week-2027" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.jufairglobal.com/cn/global-data-week-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/global-data-week-2027" />
+  </url>
+  <url>
+    <loc>https://www.jufairglobal.com/agritech-china-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jufairglobal.com/agritech-china-2027" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.jufairglobal.com/cn/agritech-china-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/agritech-china-2027" />
+  </url>
+  <url>
+    <loc>https://www.jufairglobal.com/cn/agritech-china-2027</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jufairglobal.com/agritech-china-2027" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.jufairglobal.com/cn/agritech-china-2027" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/agritech-china-2027" />
+  </url>
+  <url>
     <loc>https://www.jufairglobal.com/experience</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

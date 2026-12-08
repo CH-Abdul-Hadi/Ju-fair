@@ -1,0 +1,50 @@
+name: Performance budgets
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: performance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NITRO_PRESET: cloudflare-module
+      PERF_BASE_URL: http://localhost:8080
+      PERF_OUTPUT: artifacts.local/performance/after
+      LIGHTHOUSE_ROOT: artifacts.local/performance/tools/node_modules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install isolated audit tooling
+        run: npm install --prefix artifacts.local/performance/tools --no-save lighthouse@13.7.0 chrome-launcher wrangler@4.171.0
+      - name: Serve production build
+        run: |
+          node artifacts.local/performance/tools/node_modules/wrangler/bin/wrangler.js dev --config .output/server/wrangler.json --port 8080 --local --show-interactive-dev-session=false > artifacts.local/performance/server.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:8080/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: npm run performance:measure
+      - run: npm run performance:check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-reports
+          path: |
+            artifacts.local/performance/after/*.json
+            artifacts.local/performance/after/*.html
+            artifacts.local/performance/*budget*.json
+            artifacts.local/performance/server.log
+          retention-days: 14

@@ -7,9 +7,9 @@
  * two languages can never drift apart structurally.
  */
 import { createFileRoute } from "@tanstack/react-router";
-import { PrivacyPage } from "./privacy";
-import { seoHead } from "@/lib/seo";
-import { redirectLegacyLang } from "@/lib/langRedirect";
+import { PrivacyPage } from "@/components/pages/privacy";
+import { seoHead } from "@/lib/seo/seo";
+import { redirectLegacyLang } from "@/lib/i18n/langRedirect";
 
 export const Route = createFileRoute("/cn/privacy")({
   beforeLoad: ({ search }) => redirectLegacyLang("/privacy", search),

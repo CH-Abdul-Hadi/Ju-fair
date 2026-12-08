@@ -7,9 +7,9 @@
  * two languages can never drift apart structurally.
  */
 import { createFileRoute } from "@tanstack/react-router";
-import { ServicesPage } from "./services";
-import { seoHead } from "@/lib/seo";
-import { redirectLegacyLang } from "@/lib/langRedirect";
+import { ServicesPage } from "@/components/pages/services";
+import { seoHead } from "@/lib/seo/seo";
+import { redirectLegacyLang } from "@/lib/i18n/langRedirect";
 
 export const Route = createFileRoute("/cn/services")({
   beforeLoad: ({ search }) => redirectLegacyLang("/services", search),

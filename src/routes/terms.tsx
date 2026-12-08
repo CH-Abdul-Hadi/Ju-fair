@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalDocument } from "@/components/site/LegalDocument";
-import { useLanguage } from "@/hooks/useLanguage";
-import { t } from "@/translations";
-import { seoHead } from "@/lib/seo";
-import { redirectLegacyLang } from "@/lib/langRedirect";
+import { TermsPage } from "@/components/pages/terms";
+import { seoHead } from "@/lib/seo/seo";
+import { redirectLegacyLang } from "@/lib/i18n/langRedirect";
 
 export const Route = createFileRoute("/terms")({
   // Language is the path now, so this route is unconditionally English.
@@ -11,8 +9,3 @@ export const Route = createFileRoute("/terms")({
   head: () => seoHead("/terms", "en"),
   component: TermsPage,
 });
-
-export function TermsPage() {
-  const { lang } = useLanguage();
-  return <LegalDocument doc={t(lang).legal.terms} />;
-}

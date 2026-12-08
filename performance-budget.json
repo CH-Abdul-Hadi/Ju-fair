@@ -1,0 +1,27 @@
+{
+  "javascriptGzipBytes": 169999,
+  "inlineJavaScriptGzipBytes": 1200,
+  "cssGzipBytes": 35000,
+  "optimizedImageBytes": 250000,
+  "mobile": {
+    "pageBytes": 1499999,
+    "imageBytes": 700000,
+    "requests": 49,
+    "lcpMs": 2500,
+    "inpMs": 200,
+    "cls": 0.1,
+    "ttfbMs": 800,
+    "lighthouse": 90
+  },
+  "desktop": {
+    "pageBytes": 1999999,
+    "imageBytes": 1000000,
+    "requests": 49,
+    "lcpMs": 2500,
+    "inpMs": 200,
+    "cls": 0.1,
+    "ttfbMs": 800,
+    "lighthouse": 90
+  },
+  "renderBlockingRequests": 0
+}

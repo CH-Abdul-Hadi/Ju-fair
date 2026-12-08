@@ -10,10 +10,9 @@
 # .output/public/_headers has replaced it rather than merged with it.
 
 # ── Fonts ──────────────────────────────────────────────────────────────────
-# Safe to freeze for a year: the filename encodes family, subset and weight, so
-# a different font is a different URL. Replacing a face means a new filename.
-/fonts/*
-  cache-control: public, max-age=31536000, immutable
+# Font cache rules are generated from nitro.config.ts for both hosting targets.
+
+# Hashed media cache rules are also generated from nitro.config.ts.
 
 # ── Photography and logos ──────────────────────────────────────────────────
 # 30 days, and deliberately NOT immutable. These filenames are not

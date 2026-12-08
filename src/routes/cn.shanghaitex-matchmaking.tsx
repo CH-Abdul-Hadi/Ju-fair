@@ -5,9 +5,9 @@
  * through useLanguage(), which resolves the language from this path.
  */
 import { createFileRoute } from "@tanstack/react-router";
-import { ShanghaitexPage } from "./shanghaitex-matchmaking";
-import { seoHead } from "@/lib/seo";
-import { redirectLegacyLang } from "@/lib/langRedirect";
+import { ShanghaitexPage } from "@/components/pages/shanghaitex-matchmaking";
+import { seoHead } from "@/lib/seo/seo";
+import { redirectLegacyLang } from "@/lib/i18n/langRedirect";
 
 export const Route = createFileRoute("/cn/shanghaitex-matchmaking")({
   beforeLoad: ({ search }) => redirectLegacyLang("/shanghaitex-matchmaking", search),
