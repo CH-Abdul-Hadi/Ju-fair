@@ -161,17 +161,42 @@
   margin-bottom: 36px;
   flex-wrap: wrap;
 }
-.exhibitions-toolbar h2 {
-  position: relative;
-  font: 700 var(--text-display)/1.2 var(--font-display);
-  letter-spacing: -0.025em;
-  padding-bottom: 0;
+.exhibitions-section-heading {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 32px;
 }
-
+@media (min-width: 1100px) {
+  .exhibitions-section-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 40px;
+  }
+  /* Beside the heading the card is narrow, so its actions stack. */
+  .exhibitions-section-heading > .exhibitions-heading-contact {
+    width: 340px;
+  }
+  .exhibitions-heading-contact > .exhibition-contact-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.exhibitions-section-heading h2 {
+  max-width: 28ch;
+  font: 700 clamp(1.75rem, 3.2vw, 2.75rem)/1.2 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.exhibitions-section-heading > div:first-child > p {
+  max-width: 70ch;
+  margin-top: 16px;
+  color: #25394f;
+  font-size: 1rem;
+  line-height: 1.7;
+}
 .exhibitions-filters {
   display: flex;
   gap: 18px;
-  margin-left: auto;
+  margin-left: 0;
 }
 .exhibitions-filters label {
   display: flex;
@@ -219,6 +244,7 @@
   gap: 28px;
 }
 .exhibition-card {
+  min-width: 0;
   background: white;
   border: 1px solid #dce3eb;
   border-radius: 18px;
@@ -251,13 +277,6 @@
   inset: 0;
   background: linear-gradient(90deg, #032346b8, #03234608);
 }
-.exhibition-cover-data img {
-  object-position: 70% 32%;
-  transform: scale(1.3);
-}
-.exhibition-cover-data:hover img {
-  transform: scale(1.35);
-}
 .exhibition-cover-title {
   position: absolute;
   z-index: 1;
@@ -271,6 +290,7 @@
   display: block;
   font: 700 1.65rem/1.05 var(--font-display);
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 .exhibition-cover-title small {
   display: block;
@@ -302,6 +322,7 @@
   font: 700 1.125rem/1.45 var(--font-display);
   min-height: 4.35em;
   margin-bottom: 20px;
+  overflow-wrap: anywhere;
 }
 .exhibition-meta {
   display: flex;
@@ -311,13 +332,23 @@
   color: #152a43;
   font-weight: 600;
 }
-.exhibition-meta span {
+.exhibition-meta > span {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .exhibition-meta svg {
   flex-shrink: 0;
+  margin-top: 2px;
+}
+.exhibition-city {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 .exhibition-tags {
   display: flex;
@@ -340,6 +371,10 @@
   font-size: 1rem;
   line-height: 1.7;
   margin-bottom: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .exhibition-actions {
   display: grid;

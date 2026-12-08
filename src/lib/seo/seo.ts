@@ -16,6 +16,7 @@
 import type { Lang } from "@/translations";
 import { pageGraph } from "@/lib/seo/schema";
 import { imageManifest } from "@/lib/content/image-manifest";
+import { upcomingExpos } from "@/lib/content/upcoming-expos";
 import { SITE_URL, ROUTES, absoluteUrl, localizedPath, type RoutePath } from "@/lib/i18n/paths";
 
 // Re-exported so callers keep importing every URL concern from one module.
@@ -86,47 +87,59 @@ type PageMeta = {
   keywords: readonly string[];
 };
 
+/**
+ * Shorten `text` to at most `max` characters, cutting at a word boundary (or
+ * anywhere, for Chinese, which has no spaces) and marking the cut with "…".
+ */
+function clampText(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, Math.max(0, max - 1));
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,，、;；:：]+$/, "")}…`;
+}
+
+/** SERP snippet budgets: Google truncates around 160 Latin / ~100 CJK characters. */
+const DESCRIPTION_MAX: Record<Lang, number> = { en: 160, cn: 100 };
+
+/**
+ * Event metadata follows the same client-supplied copy as the visible detail
+ * page. The meta description leads with where and when, keeps the summary
+ * within the snippet budget and closes with the JU Fair Global call to action;
+ * undated events leave the date out rather than open with a placeholder.
+ */
+function expoPageSeo(path: RoutePath): Record<Lang, PageMeta> {
+  const expo = upcomingExpos.find((item) => item.path === path);
+  if (!expo) throw new Error(`Missing exhibition content for ${path}`);
+  const localizedMeta = (lang: Lang): PageMeta => {
+    const index = lang === "cn" ? 1 : 0;
+    const cn = lang === "cn";
+    const title = expo.title[index];
+    const city = expo.city[index];
+    const dated = expo.end !== null;
+    const lead = cn
+      ? `${city}${dated ? `，${expo.date[index]}` : ""}。`
+      : `${city}${dated ? `, ${expo.date[index]}` : ""}.`;
+    const cta = cn ? "欢迎向 JU Fair Global 咨询参展。" : "Enquire with JU Fair Global.";
+    const gap = cn ? "" : " ";
+    const budget = DESCRIPTION_MAX[lang] - lead.length - cta.length - gap.length * 2;
+    return {
+      title: `${title} | JU Fair Global`,
+      description: `${lead}${gap}${clampText(expo.description[index], budget)}${gap}${cta}`,
+      ogTitle: `${title} — ${city}`,
+      ogDescription: `${lead}${gap}${expo.description[index]}`,
+      keywords: [title, `${title} ${city}`, ...expo.tags[index].slice(0, 3)],
+    };
+  };
+  return { en: localizedMeta("en"), cn: localizedMeta("cn") };
+}
+
 const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
-  "/edrr-2027": {
-    en: {
-      title: "EDRR 2027 Rescue Expo, Shanghai | JU Fair Global",
-      description:
-        "Explore EDRR 2027 in Shanghai, 11–13 May 2027. Discover emergency management and rescue technologies, and enquire about participation with JU Fair Global.",
-      ogTitle: "EDRR 2027 — Emergency & Rescue Expo",
-      ogDescription:
-        "11–13 May 2027, Shanghai. Explore emergency management and rescue technologies with participation support from JU Fair Global.",
-      keywords: ["EDRR 2027", "Shanghai rescue expo", "emergency disaster reduction exhibition"],
-    },
-    cn: {
-      title: "EDRR 2027 国际应急减灾与救援博览会 | JU Fair Global",
-      description:
-        "了解2027年5月11–13日在上海举办的 EDRR 2027 国际应急减灾与救援博览会，探索应急管理与救援技术，并向 JU Fair Global 咨询参展事宜。",
-      ogTitle: "EDRR 2027 — 国际应急减灾与救援博览会",
-      ogDescription:
-        "2027年5月11–13日，上海。探索应急管理与救援技术，联系 JU Fair Global 获取参展支持。",
-      keywords: ["EDRR 2027", "上海应急救援展", "国际应急减灾与救援博览会"],
-    },
-  },
-  "/global-data-week-2027": {
-    en: {
-      title: "Global Data Week 2027, Shanghai | JU Fair Global",
-      description:
-        "Discover Global Data Week 2027 in Shanghai, 26–27 April 2027. Explore big data, AI and digital technology, and contact JU Fair Global for participation support.",
-      ogTitle: "Global Data Week 2027 — Shanghai",
-      ogDescription:
-        "26–27 April 2027, Shanghai. Connect with the global data industry and explore participation opportunities with JU Fair Global.",
-      keywords: ["Global Data Week 2027", "Shanghai data exhibition", "AI digital technology expo"],
-    },
-    cn: {
-      title: "2027 全球数据周，上海 | JU Fair Global",
-      description:
-        "了解2027年4月26–27日在上海举办的全球数据周，探索大数据、人工智能与数字技术，联系 JU Fair Global 获取参展支持。",
-      ogTitle: "2027 全球数据周 — 上海",
-      ogDescription:
-        "2027年4月26–27日，上海。连接全球数据产业，与 JU Fair Global 一起探索参展机会。",
-      keywords: ["2027 全球数据周", "上海数据展", "人工智能数字技术展"],
-    },
-  },
+  "/edrr-2027": expoPageSeo("/edrr-2027"),
+  "/global-data-week-2027": expoPageSeo("/global-data-week-2027"),
+  "/china-international-import-expo-2027": expoPageSeo("/china-international-import-expo-2027"),
+  "/yiwu-fair-2027": expoPageSeo("/yiwu-fair-2027"),
+  "/shanghai-textile-exhibition-2027": expoPageSeo("/shanghai-textile-exhibition-2027"),
+  "/shanghai-bus-metro-exhibition-2027": expoPageSeo("/shanghai-bus-metro-exhibition-2027"),
   "/agritech-china-2027": {
     en: {
       title: "AgriTech China 2027, Beijing | JU Fair Global",
@@ -522,6 +535,10 @@ const PAVILION_CARD: OgImage = {
 };
 
 const OG_IMAGES: Record<RoutePath, OgImage> = {
+  "/china-international-import-expo-2027": HERO_CARD,
+  "/yiwu-fair-2027": HERO_CARD,
+  "/shanghai-textile-exhibition-2027": HERO_CARD,
+  "/shanghai-bus-metro-exhibition-2027": HERO_CARD,
   "/edrr-2027": HERO_CARD,
   "/global-data-week-2027": HERO_CARD,
   "/agritech-china-2027": HERO_CARD,
@@ -644,23 +661,31 @@ export function seoHead(path: RoutePath, lang: Lang = "en") {
       fetchPriority: "high",
     });
 
-  const eventHero =
-    path === "/edrr-2027"
-      ? "/images/exhibitions-rescue.jpg"
-      : path === "/global-data-week-2027"
-        ? "/hero.webp"
-        : path === "/agritech-china-2027"
-          ? "/images/exhibitions-agriculture.jpg"
-          : null;
-  if (eventHero)
+  const eventHero = upcomingExpos.find((expo) => expo.path === path)?.image;
+  if (eventHero) {
+    const image = imageManifest[eventHero as keyof typeof imageManifest];
     links.push({
       rel: "preload",
       as: "image",
-      type: "image/webp",
-      imageSrcSet: imageManifest[eventHero].webp,
+      ...(() => {
+        // Declare a type only when it is known: a wrong type makes the browser
+        // skip the preload and fetch the image again.
+        if (image?.webp) return { type: "image/webp" };
+        const ext = eventHero.split(".").pop()?.toLowerCase();
+        const mime: Record<string, string> = {
+          webp: "image/webp",
+          avif: "image/avif",
+          png: "image/png",
+          jpg: "image/jpeg",
+          jpeg: "image/jpeg",
+        };
+        return ext && mime[ext] ? { type: mime[ext] } : {};
+      })(),
+      ...(image?.webp ? { imageSrcSet: image.webp } : { href: eventHero }),
       imageSizes: "(min-width: 900px) 46vw, 100vw",
       fetchPriority: "high",
     });
+  }
 
   return {
     meta: [

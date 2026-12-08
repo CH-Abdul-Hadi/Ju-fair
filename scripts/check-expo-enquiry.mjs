@@ -62,7 +62,8 @@ const fill = async () => {
 
 try {
   for (const lang of ["", "/cn"]) {
-    for (const width of [1024, 1280, 1366, 1440]) {
+    // The desktop menu starts at 1200px (see Header.tsx); narrower widths use the drawer.
+    for (const width of [1200, 1280, 1366, 1440]) {
       await check(`visible desktop menu ${lang || "en"} ${width}`, async () => {
         await page.setViewportSize({ width, height: 900 });
         await visit(`${lang}/upcoming-exhibitions`);
@@ -82,7 +83,44 @@ try {
     }
   }
   await page.setViewportSize({ width: 1280, height: 900 });
+  for (const lang of ["", "/cn"]) {
+    await check(`retired expo redirects to replacement lineup ${lang || "en"}`, async () => {
+      await visit(`${lang}/agritech-china-2027`);
+      assert.equal(new URL(page.url()).pathname, `${lang}/upcoming-exhibitions`);
+      assert.equal(await page.locator(".exhibition-card").count(), 6);
+      assert.equal(await page.locator(".exhibition-cover-agritech").count(), 0);
+    });
+  }
   await visit("/upcoming-exhibitions");
+  await check(
+    "six replacement partner exhibitions with unconfirmed dates in Upcoming",
+    async () => {
+      assert.equal(
+        await page.locator(".exhibitions-grid").first().locator(".exhibition-card").count(),
+        6,
+      );
+      assert.equal(await page.locator(".exhibition-card").count(), 6);
+      assert.equal(await page.locator(".exhibition-cover-agritech").count(), 0);
+      assert.equal(
+        await page
+          .locator(".exhibition-status")
+          .filter({ hasText: "Dates to be confirmed" })
+          .count(),
+        4,
+      );
+      const industry = page.locator(".exhibitions-filters select").nth(0);
+      const time = page.locator(".exhibitions-filters select").nth(1);
+      await industry.selectOption("trade");
+      assert.equal(await page.locator(".exhibition-card").count(), 1);
+      await time.selectOption("past");
+      assert.equal(await page.locator(".exhibition-card").count(), 0);
+      await time.selectOption("all");
+      assert.equal(await page.locator(".exhibition-card").count(), 1);
+      await industry.selectOption("all");
+      await time.selectOption("upcoming");
+      assert.equal(await page.locator(".exhibition-card").count(), 6);
+    },
+  );
   await check("hero preload matches image format without duplicate AVIF", async () => {
     assert.ok(
       (
@@ -130,7 +168,7 @@ try {
     await dialog().getByRole("button", { name: "Close enquiry form", exact: true }).click();
     await closed();
   });
-  for (const id of ["edrr", "data", "agritech"]) {
+  for (const id of ["edrr", "data", "ciie", "yiwu", "textile", "busmetro"]) {
     await check(`card expo preset ${id}`, async () => {
       await page
         .locator(`.exhibition-card:has(.exhibition-cover-${id}) .exhibition-enquire`)
@@ -142,9 +180,12 @@ try {
   }
   for (const lang of ["", "/cn"]) {
     for (const [hash, slug, id] of [
-      ["expo-agritech", "agritech-china-2027", "agritech"],
       ["expo-dataweek", "global-data-week-2027", "data"],
       ["expo-edrr", "edrr-2027", "edrr"],
+      ["expo-ciie", "china-international-import-expo-2027", "ciie"],
+      ["expo-yiwu", "yiwu-fair-2027", "yiwu"],
+      ["expo-textile", "shanghai-textile-exhibition-2027", "textile"],
+      ["expo-busmetro", "shanghai-bus-metro-exhibition-2027", "busmetro"],
     ]) {
       await check(`hash detail / popup / back ${lang}/${hash}`, async () => {
         await visit(`${lang}/upcoming-exhibitions#${hash}`);
@@ -155,7 +196,7 @@ try {
         await closed();
         await page.locator(".expo-detail-back").click();
         await page.waitForURL(`**${lang}/upcoming-exhibitions#featured-exhibitions`);
-        assert.equal(await page.locator(".exhibition-card").count(), 3);
+        assert.equal(await page.locator(".exhibition-card").count(), 6);
       });
     }
   }
@@ -197,7 +238,7 @@ try {
     await submit.click();
     const status = dialog().getByRole("status");
     await status.waitFor();
-    assert.ok((await status.innerText()).includes("EDRR 2027"));
+    assert.ok((await status.innerText()).includes("EDRR China Expo 2027"));
     if (usesDraft) {
       assert.ok((await status.innerText()).includes("not been sent"));
       const link = new URL(

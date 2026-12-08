@@ -6,12 +6,15 @@ import {
   Cloud,
   Cpu,
   Flame,
-  Leaf,
   MapPin,
   ShieldCheck,
-  Sprout,
-  Tractor,
   TriangleAlert,
+  Factory,
+  Package,
+  ShoppingBag,
+  TrainFront,
+  Globe2,
+  ExternalLink,
 } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { LocalizedLink } from "@/components/navigation/LocalizedLink";
@@ -42,7 +45,11 @@ function ExpoDetailContent({ eventId }: { eventId: UpcomingExpo["id"] }) {
       ? [BarChart3, Cpu, Cloud]
       : event.id === "edrr"
         ? [ShieldCheck, Flame, TriangleAlert]
-        : [Leaf, Tractor, Sprout];
+        : event.industry === "textile"
+          ? [Factory, Cpu, Package]
+          : event.industry === "transport"
+            ? [TrainFront, Cpu, Globe2]
+            : [ShoppingBag, Package, Globe2];
 
   return (
     <SiteLayout className="expo-detail-layout">
@@ -67,6 +74,7 @@ function ExpoDetailContent({ eventId }: { eventId: UpcomingExpo["id"] }) {
                 <span>
                   <MapPin size={19} /> {event.city[l]}
                 </span>
+                {event.venue && <span className="expo-detail-venue">{event.venue[l]}</span>}
               </div>
               <button
                 type="button"
@@ -76,11 +84,29 @@ function ExpoDetailContent({ eventId }: { eventId: UpcomingExpo["id"] }) {
               >
                 {copy("Enquire Now", "立即咨询")} <ArrowRight size={18} />
               </button>
+              {event.officialWebsite && (
+                <a
+                  className="expo-detail-official"
+                  href={event.officialWebsite.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {copy("Official website", "官方网站")}: {event.officialWebsite.label}
+                  <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              )}
             </div>
             <div className={`expo-detail-photo expo-detail-photo-${event.id}`}>
               <OptimizedImage
                 src={event.image}
-                alt=""
+                alt={
+                  event.partner
+                    ? copy(
+                        `Illustrative industry artwork for ${event.title[0]}`,
+                        `${event.title[1]}行业主题示意图`,
+                      )
+                    : ""
+                }
                 loading="eager"
                 fetchPriority="high"
                 sizes="(min-width: 900px) 46vw, 100vw"
@@ -107,7 +133,7 @@ function ExpoDetailContent({ eventId }: { eventId: UpcomingExpo["id"] }) {
               <h3>{copy("Exhibition focus", "展会主题")}</h3>
               <ul className="expo-detail-topics">
                 {event.tags[l].map((tag, index) => {
-                  const Icon = topicIcons[index];
+                  const Icon = topicIcons[index % topicIcons.length];
                   return (
                     <li key={tag}>
                       <Icon size={27} strokeWidth={1.8} aria-hidden="true" />

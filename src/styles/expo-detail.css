@@ -75,6 +75,28 @@
   color: var(--color-accent);
   flex-shrink: 0;
 }
+.expo-detail-meta .expo-detail-venue {
+  flex-basis: 100%;
+  line-height: 1.6;
+  color: #e1ecfa;
+}
+.expo-detail-official {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 20px;
+  color: #e1ecfa;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.expo-detail-official:hover {
+  color: var(--color-accent);
+}
+.expo-detail-official svg {
+  flex-shrink: 0;
+}
 .expo-detail-photo {
   position: relative;
   margin: 110px 0 48px;
@@ -116,7 +138,6 @@
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   min-height: 610px;
-  max-width: 1240px;
 }
 .expo-detail-intro {
   padding: 112px 12px 74px 0;

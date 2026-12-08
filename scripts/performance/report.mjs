@@ -48,8 +48,9 @@ const sources = [...await files("src"), resolve("vite.config.ts"), resolve("nitr
 const diffs = [];
 for (const current of sources) {
   const name = relative(process.cwd(), current).replaceAll("\\", "/");
-  if (name === "src/routeTree.gen.ts" || name === "src/lib/image-manifest.ts") continue;
-  if (["src/components/site/SiteLayout.tsx", "src/lib/paths.ts", "src/lib/upcoming-expos.ts", "src/styles/expo-detail.css"].includes(name) || /src\/routes\/(cn\.)?(edrr-2027|global-data-week-2027|agritech-china-2027)\.tsx$/.test(name)) continue;
+  if (name === "src/routeTree.gen.ts" || name === "src/lib/content/image-manifest.ts") continue;
+  // Event-feature files are not performance changes; keep them out of the diff.
+  if (["src/components/layout/SiteLayout.tsx", "src/lib/i18n/paths.ts", "src/lib/content/upcoming-expos.ts", "src/styles/expo-detail.css"].includes(name) || /src\/routes\/(cn\.)?(edrr-2027|global-data-week-2027|agritech-china-2027|china-international-import-expo-2027|yiwu-fair-2027|shanghai-textile-exhibition-2027|shanghai-bus-metro-exhibition-2027)\.tsx$/.test(name)) continue;
   const previous = name === "src/components/pages/expo-detail.tsx" ? resolve(root, "source-after-feature", name) : resolve(beforeRoot, name);
   const old = await readFile(previous, "utf8").catch(() => null);
   const next = await readFile(current, "utf8");

@@ -26,7 +26,13 @@ const failureGate = new Promise((resolve) => {
 await context.route("https://api.web3forms.com/**", async (route) => {
   requests++;
   const payload = route.request().postDataBuffer().toString();
-  for (const text of ["QA Example", "qa@example.com", "QA draft only", "EDRR 2027", "Speak"])
+  for (const text of [
+    "QA Example",
+    "qa@example.com",
+    "QA draft only",
+    "EDRR China Expo 2027",
+    "Speak",
+  ])
     assert.ok(payload.includes(text), `missing ${text}`);
   if (requests === 1) {
     await failureGate;
@@ -90,7 +96,7 @@ try {
   assert.equal(requests, 1);
   await submit.click();
   await dialog.getByRole("status").waitFor();
-  assert.ok((await dialog.getByRole("status").innerText()).includes("EDRR 2027"));
+  assert.ok((await dialog.getByRole("status").innerText()).includes("EDRR China Expo 2027"));
   assert.ok((await dialog.getByRole("status").innerText()).includes("submitted successfully"));
   assert.equal(requests, 2);
   assert.deepEqual(errors, []);

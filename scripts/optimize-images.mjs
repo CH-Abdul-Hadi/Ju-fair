@@ -22,6 +22,12 @@ const photos = [
   "images/exhibitions-rescue.jpg",
   "images/exhibitions-agriculture.jpg",
   "images/expo-global-connections.webp",
+  "images/partners/edrr-2027.webp",
+  "images/partners/dataweek-2027.webp",
+  "images/partners/ciie-2027.webp",
+  "images/partners/yiwu-2027.webp",
+  "images/partners/textile-2027.webp",
+  "images/partners/busmetro-2027.webp",
 ];
 const illustrations = [
   "world-map.png",
@@ -69,7 +75,9 @@ for (const file of [...photos, ...illustrations]) {
   ];
   const variants = { avif: [], webp: [] };
   for (const w of widths) {
-    for (const format of illustration ? ["webp"] : ["avif", "webp"]) {
+    for (const format of illustration || file.startsWith("images/partners/")
+      ? ["webp"]
+      : ["avif", "webp"]) {
       const optimizedExhibitionAvif =
         file === "images/exhibitions-hero-mobile" && format === "avif";
       const codecOptions = {

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AgritechChina2027RouteImport } from './routes/agritech-china-2027'
 import { Route as CantonFairBuyerRecruitmentRouteImport } from './routes/canton-fair-buyer-recruitment'
+import { Route as ChinaInternationalImportExpo2027RouteImport } from './routes/china-international-import-expo-2027'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as Edrr2027RouteImport } from './routes/edrr-2027'
 import { Route as ExperienceRouteImport } from './routes/experience'
@@ -22,14 +23,18 @@ import { Route as GlobalNetworkRouteImport } from './routes/global-network'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ShanghaiBusMetroExhibition2027RouteImport } from './routes/shanghai-bus-metro-exhibition-2027'
+import { Route as ShanghaiTextileExhibition2027RouteImport } from './routes/shanghai-textile-exhibition-2027'
 import { Route as ShanghaitexMatchmakingRouteImport } from './routes/shanghaitex-matchmaking'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UpcomingExhibitionsRouteImport } from './routes/upcoming-exhibitions'
 import { Route as YiwuCommoditiesFairBuyerSupportRouteImport } from './routes/yiwu-commodities-fair-buyer-support'
+import { Route as YiwuFair2027RouteImport } from './routes/yiwu-fair-2027'
 import { Route as CnIndexRouteImport } from './routes/cn.index'
 import { Route as CnAboutRouteImport } from './routes/cn.about'
 import { Route as CnAgritechChina2027RouteImport } from './routes/cn.agritech-china-2027'
 import { Route as CnCantonFairBuyerRecruitmentRouteImport } from './routes/cn.canton-fair-buyer-recruitment'
+import { Route as CnChinaInternationalImportExpo2027RouteImport } from './routes/cn.china-international-import-expo-2027'
 import { Route as CnContactRouteImport } from './routes/cn.contact'
 import { Route as CnEdrr2027RouteImport } from './routes/cn.edrr-2027'
 import { Route as CnExperienceRouteImport } from './routes/cn.experience'
@@ -39,10 +44,13 @@ import { Route as CnGlobalNetworkRouteImport } from './routes/cn.global-network'
 import { Route as CnPartnerRouteImport } from './routes/cn.partner'
 import { Route as CnPrivacyRouteImport } from './routes/cn.privacy'
 import { Route as CnServicesRouteImport } from './routes/cn.services'
+import { Route as CnShanghaiBusMetroExhibition2027RouteImport } from './routes/cn.shanghai-bus-metro-exhibition-2027'
+import { Route as CnShanghaiTextileExhibition2027RouteImport } from './routes/cn.shanghai-textile-exhibition-2027'
 import { Route as CnShanghaitexMatchmakingRouteImport } from './routes/cn.shanghaitex-matchmaking'
 import { Route as CnTermsRouteImport } from './routes/cn.terms'
 import { Route as CnUpcomingExhibitionsRouteImport } from './routes/cn.upcoming-exhibitions'
 import { Route as CnYiwuCommoditiesFairBuyerSupportRouteImport } from './routes/cn.yiwu-commodities-fair-buyer-support'
+import { Route as CnYiwuFair2027RouteImport } from './routes/cn.yiwu-fair-2027'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -63,6 +71,12 @@ const CantonFairBuyerRecruitmentRoute =
   CantonFairBuyerRecruitmentRouteImport.update({
     id: '/canton-fair-buyer-recruitment',
     path: '/canton-fair-buyer-recruitment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ChinaInternationalImportExpo2027Route =
+  ChinaInternationalImportExpo2027RouteImport.update({
+    id: '/china-international-import-expo-2027',
+    path: '/china-international-import-expo-2027',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -110,6 +124,18 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShanghaiBusMetroExhibition2027Route =
+  ShanghaiBusMetroExhibition2027RouteImport.update({
+    id: '/shanghai-bus-metro-exhibition-2027',
+    path: '/shanghai-bus-metro-exhibition-2027',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ShanghaiTextileExhibition2027Route =
+  ShanghaiTextileExhibition2027RouteImport.update({
+    id: '/shanghai-textile-exhibition-2027',
+    path: '/shanghai-textile-exhibition-2027',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ShanghaitexMatchmakingRoute = ShanghaitexMatchmakingRouteImport.update({
   id: '/shanghaitex-matchmaking',
   path: '/shanghaitex-matchmaking',
@@ -131,6 +157,11 @@ const YiwuCommoditiesFairBuyerSupportRoute =
     path: '/yiwu-commodities-fair-buyer-support',
     getParentRoute: () => rootRouteImport,
   } as any)
+const YiwuFair2027Route = YiwuFair2027RouteImport.update({
+  id: '/yiwu-fair-2027',
+  path: '/yiwu-fair-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CnIndexRoute = CnIndexRouteImport.update({
   id: '/cn/',
   path: '/cn/',
@@ -150,6 +181,12 @@ const CnCantonFairBuyerRecruitmentRoute =
   CnCantonFairBuyerRecruitmentRouteImport.update({
     id: '/cn/canton-fair-buyer-recruitment',
     path: '/cn/canton-fair-buyer-recruitment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CnChinaInternationalImportExpo2027Route =
+  CnChinaInternationalImportExpo2027RouteImport.update({
+    id: '/cn/china-international-import-expo-2027',
+    path: '/cn/china-international-import-expo-2027',
     getParentRoute: () => rootRouteImport,
   } as any)
 const CnContactRoute = CnContactRouteImport.update({
@@ -197,6 +234,18 @@ const CnServicesRoute = CnServicesRouteImport.update({
   path: '/cn/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CnShanghaiBusMetroExhibition2027Route =
+  CnShanghaiBusMetroExhibition2027RouteImport.update({
+    id: '/cn/shanghai-bus-metro-exhibition-2027',
+    path: '/cn/shanghai-bus-metro-exhibition-2027',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CnShanghaiTextileExhibition2027Route =
+  CnShanghaiTextileExhibition2027RouteImport.update({
+    id: '/cn/shanghai-textile-exhibition-2027',
+    path: '/cn/shanghai-textile-exhibition-2027',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CnShanghaitexMatchmakingRoute =
   CnShanghaitexMatchmakingRouteImport.update({
     id: '/cn/shanghaitex-matchmaking',
@@ -219,12 +268,18 @@ const CnYiwuCommoditiesFairBuyerSupportRoute =
     path: '/cn/yiwu-commodities-fair-buyer-support',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CnYiwuFair2027Route = CnYiwuFair2027RouteImport.update({
+  id: '/cn/yiwu-fair-2027',
+  path: '/cn/yiwu-fair-2027',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agritech-china-2027': typeof AgritechChina2027Route
   '/canton-fair-buyer-recruitment': typeof CantonFairBuyerRecruitmentRoute
+  '/china-international-import-expo-2027': typeof ChinaInternationalImportExpo2027Route
   '/contact': typeof ContactRoute
   '/edrr-2027': typeof Edrr2027Route
   '/experience': typeof ExperienceRoute
@@ -234,13 +289,17 @@ export interface FileRoutesByFullPath {
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/shanghai-bus-metro-exhibition-2027': typeof ShanghaiBusMetroExhibition2027Route
+  '/shanghai-textile-exhibition-2027': typeof ShanghaiTextileExhibition2027Route
   '/shanghaitex-matchmaking': typeof ShanghaitexMatchmakingRoute
   '/terms': typeof TermsRoute
   '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
+  '/yiwu-fair-2027': typeof YiwuFair2027Route
   '/cn/about': typeof CnAboutRoute
   '/cn/agritech-china-2027': typeof CnAgritechChina2027Route
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
+  '/cn/china-international-import-expo-2027': typeof CnChinaInternationalImportExpo2027Route
   '/cn/contact': typeof CnContactRoute
   '/cn/edrr-2027': typeof CnEdrr2027Route
   '/cn/experience': typeof CnExperienceRoute
@@ -250,10 +309,13 @@ export interface FileRoutesByFullPath {
   '/cn/partner': typeof CnPartnerRoute
   '/cn/privacy': typeof CnPrivacyRoute
   '/cn/services': typeof CnServicesRoute
+  '/cn/shanghai-bus-metro-exhibition-2027': typeof CnShanghaiBusMetroExhibition2027Route
+  '/cn/shanghai-textile-exhibition-2027': typeof CnShanghaiTextileExhibition2027Route
   '/cn/shanghaitex-matchmaking': typeof CnShanghaitexMatchmakingRoute
   '/cn/terms': typeof CnTermsRoute
   '/cn/upcoming-exhibitions': typeof CnUpcomingExhibitionsRoute
   '/cn/yiwu-commodities-fair-buyer-support': typeof CnYiwuCommoditiesFairBuyerSupportRoute
+  '/cn/yiwu-fair-2027': typeof CnYiwuFair2027Route
   '/cn/': typeof CnIndexRoute
 }
 export interface FileRoutesByTo {
@@ -261,6 +323,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/agritech-china-2027': typeof AgritechChina2027Route
   '/canton-fair-buyer-recruitment': typeof CantonFairBuyerRecruitmentRoute
+  '/china-international-import-expo-2027': typeof ChinaInternationalImportExpo2027Route
   '/contact': typeof ContactRoute
   '/edrr-2027': typeof Edrr2027Route
   '/experience': typeof ExperienceRoute
@@ -270,13 +333,17 @@ export interface FileRoutesByTo {
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/shanghai-bus-metro-exhibition-2027': typeof ShanghaiBusMetroExhibition2027Route
+  '/shanghai-textile-exhibition-2027': typeof ShanghaiTextileExhibition2027Route
   '/shanghaitex-matchmaking': typeof ShanghaitexMatchmakingRoute
   '/terms': typeof TermsRoute
   '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
+  '/yiwu-fair-2027': typeof YiwuFair2027Route
   '/cn/about': typeof CnAboutRoute
   '/cn/agritech-china-2027': typeof CnAgritechChina2027Route
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
+  '/cn/china-international-import-expo-2027': typeof CnChinaInternationalImportExpo2027Route
   '/cn/contact': typeof CnContactRoute
   '/cn/edrr-2027': typeof CnEdrr2027Route
   '/cn/experience': typeof CnExperienceRoute
@@ -286,10 +353,13 @@ export interface FileRoutesByTo {
   '/cn/partner': typeof CnPartnerRoute
   '/cn/privacy': typeof CnPrivacyRoute
   '/cn/services': typeof CnServicesRoute
+  '/cn/shanghai-bus-metro-exhibition-2027': typeof CnShanghaiBusMetroExhibition2027Route
+  '/cn/shanghai-textile-exhibition-2027': typeof CnShanghaiTextileExhibition2027Route
   '/cn/shanghaitex-matchmaking': typeof CnShanghaitexMatchmakingRoute
   '/cn/terms': typeof CnTermsRoute
   '/cn/upcoming-exhibitions': typeof CnUpcomingExhibitionsRoute
   '/cn/yiwu-commodities-fair-buyer-support': typeof CnYiwuCommoditiesFairBuyerSupportRoute
+  '/cn/yiwu-fair-2027': typeof CnYiwuFair2027Route
   '/cn': typeof CnIndexRoute
 }
 export interface FileRoutesById {
@@ -298,6 +368,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/agritech-china-2027': typeof AgritechChina2027Route
   '/canton-fair-buyer-recruitment': typeof CantonFairBuyerRecruitmentRoute
+  '/china-international-import-expo-2027': typeof ChinaInternationalImportExpo2027Route
   '/contact': typeof ContactRoute
   '/edrr-2027': typeof Edrr2027Route
   '/experience': typeof ExperienceRoute
@@ -307,13 +378,17 @@ export interface FileRoutesById {
   '/partner': typeof PartnerRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
+  '/shanghai-bus-metro-exhibition-2027': typeof ShanghaiBusMetroExhibition2027Route
+  '/shanghai-textile-exhibition-2027': typeof ShanghaiTextileExhibition2027Route
   '/shanghaitex-matchmaking': typeof ShanghaitexMatchmakingRoute
   '/terms': typeof TermsRoute
   '/upcoming-exhibitions': typeof UpcomingExhibitionsRoute
   '/yiwu-commodities-fair-buyer-support': typeof YiwuCommoditiesFairBuyerSupportRoute
+  '/yiwu-fair-2027': typeof YiwuFair2027Route
   '/cn/about': typeof CnAboutRoute
   '/cn/agritech-china-2027': typeof CnAgritechChina2027Route
   '/cn/canton-fair-buyer-recruitment': typeof CnCantonFairBuyerRecruitmentRoute
+  '/cn/china-international-import-expo-2027': typeof CnChinaInternationalImportExpo2027Route
   '/cn/contact': typeof CnContactRoute
   '/cn/edrr-2027': typeof CnEdrr2027Route
   '/cn/experience': typeof CnExperienceRoute
@@ -323,10 +398,13 @@ export interface FileRoutesById {
   '/cn/partner': typeof CnPartnerRoute
   '/cn/privacy': typeof CnPrivacyRoute
   '/cn/services': typeof CnServicesRoute
+  '/cn/shanghai-bus-metro-exhibition-2027': typeof CnShanghaiBusMetroExhibition2027Route
+  '/cn/shanghai-textile-exhibition-2027': typeof CnShanghaiTextileExhibition2027Route
   '/cn/shanghaitex-matchmaking': typeof CnShanghaitexMatchmakingRoute
   '/cn/terms': typeof CnTermsRoute
   '/cn/upcoming-exhibitions': typeof CnUpcomingExhibitionsRoute
   '/cn/yiwu-commodities-fair-buyer-support': typeof CnYiwuCommoditiesFairBuyerSupportRoute
+  '/cn/yiwu-fair-2027': typeof CnYiwuFair2027Route
   '/cn/': typeof CnIndexRoute
 }
 export interface FileRouteTypes {
@@ -336,6 +414,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/agritech-china-2027'
     | '/canton-fair-buyer-recruitment'
+    | '/china-international-import-expo-2027'
     | '/contact'
     | '/edrr-2027'
     | '/experience'
@@ -345,13 +424,17 @@ export interface FileRouteTypes {
     | '/partner'
     | '/privacy'
     | '/services'
+    | '/shanghai-bus-metro-exhibition-2027'
+    | '/shanghai-textile-exhibition-2027'
     | '/shanghaitex-matchmaking'
     | '/terms'
     | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
+    | '/yiwu-fair-2027'
     | '/cn/about'
     | '/cn/agritech-china-2027'
     | '/cn/canton-fair-buyer-recruitment'
+    | '/cn/china-international-import-expo-2027'
     | '/cn/contact'
     | '/cn/edrr-2027'
     | '/cn/experience'
@@ -361,10 +444,13 @@ export interface FileRouteTypes {
     | '/cn/partner'
     | '/cn/privacy'
     | '/cn/services'
+    | '/cn/shanghai-bus-metro-exhibition-2027'
+    | '/cn/shanghai-textile-exhibition-2027'
     | '/cn/shanghaitex-matchmaking'
     | '/cn/terms'
     | '/cn/upcoming-exhibitions'
     | '/cn/yiwu-commodities-fair-buyer-support'
+    | '/cn/yiwu-fair-2027'
     | '/cn/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -372,6 +458,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/agritech-china-2027'
     | '/canton-fair-buyer-recruitment'
+    | '/china-international-import-expo-2027'
     | '/contact'
     | '/edrr-2027'
     | '/experience'
@@ -381,13 +468,17 @@ export interface FileRouteTypes {
     | '/partner'
     | '/privacy'
     | '/services'
+    | '/shanghai-bus-metro-exhibition-2027'
+    | '/shanghai-textile-exhibition-2027'
     | '/shanghaitex-matchmaking'
     | '/terms'
     | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
+    | '/yiwu-fair-2027'
     | '/cn/about'
     | '/cn/agritech-china-2027'
     | '/cn/canton-fair-buyer-recruitment'
+    | '/cn/china-international-import-expo-2027'
     | '/cn/contact'
     | '/cn/edrr-2027'
     | '/cn/experience'
@@ -397,10 +488,13 @@ export interface FileRouteTypes {
     | '/cn/partner'
     | '/cn/privacy'
     | '/cn/services'
+    | '/cn/shanghai-bus-metro-exhibition-2027'
+    | '/cn/shanghai-textile-exhibition-2027'
     | '/cn/shanghaitex-matchmaking'
     | '/cn/terms'
     | '/cn/upcoming-exhibitions'
     | '/cn/yiwu-commodities-fair-buyer-support'
+    | '/cn/yiwu-fair-2027'
     | '/cn'
   id:
     | '__root__'
@@ -408,6 +502,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/agritech-china-2027'
     | '/canton-fair-buyer-recruitment'
+    | '/china-international-import-expo-2027'
     | '/contact'
     | '/edrr-2027'
     | '/experience'
@@ -417,13 +512,17 @@ export interface FileRouteTypes {
     | '/partner'
     | '/privacy'
     | '/services'
+    | '/shanghai-bus-metro-exhibition-2027'
+    | '/shanghai-textile-exhibition-2027'
     | '/shanghaitex-matchmaking'
     | '/terms'
     | '/upcoming-exhibitions'
     | '/yiwu-commodities-fair-buyer-support'
+    | '/yiwu-fair-2027'
     | '/cn/about'
     | '/cn/agritech-china-2027'
     | '/cn/canton-fair-buyer-recruitment'
+    | '/cn/china-international-import-expo-2027'
     | '/cn/contact'
     | '/cn/edrr-2027'
     | '/cn/experience'
@@ -433,10 +532,13 @@ export interface FileRouteTypes {
     | '/cn/partner'
     | '/cn/privacy'
     | '/cn/services'
+    | '/cn/shanghai-bus-metro-exhibition-2027'
+    | '/cn/shanghai-textile-exhibition-2027'
     | '/cn/shanghaitex-matchmaking'
     | '/cn/terms'
     | '/cn/upcoming-exhibitions'
     | '/cn/yiwu-commodities-fair-buyer-support'
+    | '/cn/yiwu-fair-2027'
     | '/cn/'
   fileRoutesById: FileRoutesById
 }
@@ -445,6 +547,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AgritechChina2027Route: typeof AgritechChina2027Route
   CantonFairBuyerRecruitmentRoute: typeof CantonFairBuyerRecruitmentRoute
+  ChinaInternationalImportExpo2027Route: typeof ChinaInternationalImportExpo2027Route
   ContactRoute: typeof ContactRoute
   Edrr2027Route: typeof Edrr2027Route
   ExperienceRoute: typeof ExperienceRoute
@@ -454,13 +557,17 @@ export interface RootRouteChildren {
   PartnerRoute: typeof PartnerRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
+  ShanghaiBusMetroExhibition2027Route: typeof ShanghaiBusMetroExhibition2027Route
+  ShanghaiTextileExhibition2027Route: typeof ShanghaiTextileExhibition2027Route
   ShanghaitexMatchmakingRoute: typeof ShanghaitexMatchmakingRoute
   TermsRoute: typeof TermsRoute
   UpcomingExhibitionsRoute: typeof UpcomingExhibitionsRoute
   YiwuCommoditiesFairBuyerSupportRoute: typeof YiwuCommoditiesFairBuyerSupportRoute
+  YiwuFair2027Route: typeof YiwuFair2027Route
   CnAboutRoute: typeof CnAboutRoute
   CnAgritechChina2027Route: typeof CnAgritechChina2027Route
   CnCantonFairBuyerRecruitmentRoute: typeof CnCantonFairBuyerRecruitmentRoute
+  CnChinaInternationalImportExpo2027Route: typeof CnChinaInternationalImportExpo2027Route
   CnContactRoute: typeof CnContactRoute
   CnEdrr2027Route: typeof CnEdrr2027Route
   CnExperienceRoute: typeof CnExperienceRoute
@@ -470,10 +577,13 @@ export interface RootRouteChildren {
   CnPartnerRoute: typeof CnPartnerRoute
   CnPrivacyRoute: typeof CnPrivacyRoute
   CnServicesRoute: typeof CnServicesRoute
+  CnShanghaiBusMetroExhibition2027Route: typeof CnShanghaiBusMetroExhibition2027Route
+  CnShanghaiTextileExhibition2027Route: typeof CnShanghaiTextileExhibition2027Route
   CnShanghaitexMatchmakingRoute: typeof CnShanghaitexMatchmakingRoute
   CnTermsRoute: typeof CnTermsRoute
   CnUpcomingExhibitionsRoute: typeof CnUpcomingExhibitionsRoute
   CnYiwuCommoditiesFairBuyerSupportRoute: typeof CnYiwuCommoditiesFairBuyerSupportRoute
+  CnYiwuFair2027Route: typeof CnYiwuFair2027Route
   CnIndexRoute: typeof CnIndexRoute
 }
 
@@ -505,6 +615,13 @@ declare module '@tanstack/react-router' {
       path: '/canton-fair-buyer-recruitment'
       fullPath: '/canton-fair-buyer-recruitment'
       preLoaderRoute: typeof CantonFairBuyerRecruitmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/china-international-import-expo-2027': {
+      id: '/china-international-import-expo-2027'
+      path: '/china-international-import-expo-2027'
+      fullPath: '/china-international-import-expo-2027'
+      preLoaderRoute: typeof ChinaInternationalImportExpo2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -570,6 +687,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shanghai-bus-metro-exhibition-2027': {
+      id: '/shanghai-bus-metro-exhibition-2027'
+      path: '/shanghai-bus-metro-exhibition-2027'
+      fullPath: '/shanghai-bus-metro-exhibition-2027'
+      preLoaderRoute: typeof ShanghaiBusMetroExhibition2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shanghai-textile-exhibition-2027': {
+      id: '/shanghai-textile-exhibition-2027'
+      path: '/shanghai-textile-exhibition-2027'
+      fullPath: '/shanghai-textile-exhibition-2027'
+      preLoaderRoute: typeof ShanghaiTextileExhibition2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shanghaitex-matchmaking': {
       id: '/shanghaitex-matchmaking'
       path: '/shanghaitex-matchmaking'
@@ -598,6 +729,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YiwuCommoditiesFairBuyerSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/yiwu-fair-2027': {
+      id: '/yiwu-fair-2027'
+      path: '/yiwu-fair-2027'
+      fullPath: '/yiwu-fair-2027'
+      preLoaderRoute: typeof YiwuFair2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cn/': {
       id: '/cn/'
       path: '/cn'
@@ -624,6 +762,13 @@ declare module '@tanstack/react-router' {
       path: '/cn/canton-fair-buyer-recruitment'
       fullPath: '/cn/canton-fair-buyer-recruitment'
       preLoaderRoute: typeof CnCantonFairBuyerRecruitmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/china-international-import-expo-2027': {
+      id: '/cn/china-international-import-expo-2027'
+      path: '/cn/china-international-import-expo-2027'
+      fullPath: '/cn/china-international-import-expo-2027'
+      preLoaderRoute: typeof CnChinaInternationalImportExpo2027RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cn/contact': {
@@ -689,6 +834,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CnServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cn/shanghai-bus-metro-exhibition-2027': {
+      id: '/cn/shanghai-bus-metro-exhibition-2027'
+      path: '/cn/shanghai-bus-metro-exhibition-2027'
+      fullPath: '/cn/shanghai-bus-metro-exhibition-2027'
+      preLoaderRoute: typeof CnShanghaiBusMetroExhibition2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cn/shanghai-textile-exhibition-2027': {
+      id: '/cn/shanghai-textile-exhibition-2027'
+      path: '/cn/shanghai-textile-exhibition-2027'
+      fullPath: '/cn/shanghai-textile-exhibition-2027'
+      preLoaderRoute: typeof CnShanghaiTextileExhibition2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cn/shanghaitex-matchmaking': {
       id: '/cn/shanghaitex-matchmaking'
       path: '/cn/shanghaitex-matchmaking'
@@ -717,6 +876,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CnYiwuCommoditiesFairBuyerSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cn/yiwu-fair-2027': {
+      id: '/cn/yiwu-fair-2027'
+      path: '/cn/yiwu-fair-2027'
+      fullPath: '/cn/yiwu-fair-2027'
+      preLoaderRoute: typeof CnYiwuFair2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -725,6 +891,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AgritechChina2027Route: AgritechChina2027Route,
   CantonFairBuyerRecruitmentRoute: CantonFairBuyerRecruitmentRoute,
+  ChinaInternationalImportExpo2027Route: ChinaInternationalImportExpo2027Route,
   ContactRoute: ContactRoute,
   Edrr2027Route: Edrr2027Route,
   ExperienceRoute: ExperienceRoute,
@@ -734,13 +901,18 @@ const rootRouteChildren: RootRouteChildren = {
   PartnerRoute: PartnerRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
+  ShanghaiBusMetroExhibition2027Route: ShanghaiBusMetroExhibition2027Route,
+  ShanghaiTextileExhibition2027Route: ShanghaiTextileExhibition2027Route,
   ShanghaitexMatchmakingRoute: ShanghaitexMatchmakingRoute,
   TermsRoute: TermsRoute,
   UpcomingExhibitionsRoute: UpcomingExhibitionsRoute,
   YiwuCommoditiesFairBuyerSupportRoute: YiwuCommoditiesFairBuyerSupportRoute,
+  YiwuFair2027Route: YiwuFair2027Route,
   CnAboutRoute: CnAboutRoute,
   CnAgritechChina2027Route: CnAgritechChina2027Route,
   CnCantonFairBuyerRecruitmentRoute: CnCantonFairBuyerRecruitmentRoute,
+  CnChinaInternationalImportExpo2027Route:
+    CnChinaInternationalImportExpo2027Route,
   CnContactRoute: CnContactRoute,
   CnEdrr2027Route: CnEdrr2027Route,
   CnExperienceRoute: CnExperienceRoute,
@@ -750,11 +922,14 @@ const rootRouteChildren: RootRouteChildren = {
   CnPartnerRoute: CnPartnerRoute,
   CnPrivacyRoute: CnPrivacyRoute,
   CnServicesRoute: CnServicesRoute,
+  CnShanghaiBusMetroExhibition2027Route: CnShanghaiBusMetroExhibition2027Route,
+  CnShanghaiTextileExhibition2027Route: CnShanghaiTextileExhibition2027Route,
   CnShanghaitexMatchmakingRoute: CnShanghaitexMatchmakingRoute,
   CnTermsRoute: CnTermsRoute,
   CnUpcomingExhibitionsRoute: CnUpcomingExhibitionsRoute,
   CnYiwuCommoditiesFairBuyerSupportRoute:
     CnYiwuCommoditiesFairBuyerSupportRoute,
+  CnYiwuFair2027Route: CnYiwuFair2027Route,
   CnIndexRoute: CnIndexRoute,
 }
 export const routeTree = rootRouteImport

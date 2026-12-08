@@ -19,12 +19,30 @@ try {
       const onError = error=>errors.push(error.message);
       page.on('pageerror',onError);
       await page.goto(new URL(path,base).href,{waitUntil:'networkidle'});
+      // Best-effort hydration signal: a page without this header toggle (or a
+      // slow one) is still captured rather than aborting the whole run.
+      await page.waitForFunction(() => {
+        const button = document.querySelector('header button[aria-expanded]');
+        return button && Object.keys(button).some(key => key.startsWith('__reactProps$'));
+      }, null, {timeout:5000}).catch(()=>errors.push('hydration signal not seen within 5s'));
       await page.evaluate(()=>document.fonts.ready);
-      await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight){scrollTo(0,y);await new Promise(r=>setTimeout(r,50));}scrollTo(0,0);});
+      // Visit each image after hydration so a fast full-page capture does not
+      // mistake intentionally deferred, unobserved placeholders for broken files.
+      for (const img of await page.locator('main img').all()) {
+        if (!(await img.isVisible())) continue;
+        await img.scrollIntoViewIfNeeded();
+        // Wait for the load to settle, not succeed: a failed image is reported
+        // under brokenImages below instead of timing out the run.
+        // A deferred placeholder has no source (and reports complete) until its
+        // IntersectionObserver fires, so wait for a source to be chosen first.
+        await page.waitForFunction(image => Boolean(image.currentSrc) && image.complete, await img.elementHandle(), {timeout:10000})
+          .catch(()=>errors.push(`image still loading after 10s: ${img}`));
+      }
+      await page.evaluate(()=>scrollTo(0,0));
       await page.waitForTimeout(300);
       const name = `${path==='/'?'home':path.slice(1).replaceAll('/','-')}-${device}`;
       await page.screenshot({path:resolve(output,`${name}.png`),fullPage:true,animations:'disabled'});
-      results.push({path,device,errors,...await page.evaluate(()=>({heading:document.querySelector('h1')?.textContent,text:document.querySelector('main')?.innerText,overflow:document.documentElement.scrollWidth>innerWidth,links:[...document.querySelectorAll('a')].map(a=>({text:a.textContent,href:a.getAttribute('href')})),forms:[...document.forms].map(f=>({action:f.getAttribute('action'),fields:[...f.elements].map(e=>({name:e.name,type:e.type,required:e.required}))})),brokenImages:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.currentSrc)}))});
+      results.push({path,device,errors,...await page.evaluate(()=>({heading:document.querySelector('h1')?.textContent,text:document.querySelector('main')?.innerText,overflow:document.documentElement.scrollWidth>innerWidth,links:[...document.querySelectorAll('a')].map(a=>({text:a.textContent,href:a.getAttribute('href')})),forms:[...document.forms].map(f=>({action:f.getAttribute('action'),fields:[...f.elements].map(e=>({name:e.name,type:e.type,required:e.required}))})),brokenImages:[...document.images].filter(i=>i.currentSrc&&i.complete&&i.naturalWidth===0).map(i=>i.currentSrc)}))});
       page.off('pageerror',onError);
       await writeFile(resolve(output,'dom.json'),JSON.stringify(results,null,2));
       console.log(name);

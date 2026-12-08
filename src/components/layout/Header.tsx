@@ -56,13 +56,24 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // The drawer only exists below 1200px; widening past that closes it, or the
+  // header would stay solid with no visible way to dismiss the hidden drawer.
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1200px)");
+    const close = () => desktop.matches && setOpen(false);
+    close();
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, [open]);
+
   const isTransparent = !scrolled && !open;
 
   return (
     <header
       className={[
         "fixed top-0 inset-x-0 z-50 transition-[height] duration-[var(--dur-nav)] ease-out-expo",
-        isTransparent ? "h-[88px]" : "h-[72px] lg:h-[88px] min-[1400px]:h-[72px]",
+        isTransparent ? "h-[88px]" : "h-[72px]",
       ].join(" ")}
     >
       {/* Solid surface layer — cross-fades in lockstep with the link colours. */}
@@ -72,23 +83,25 @@ export function Header() {
           isTransparent ? "opacity-0" : "opacity-100"
         }`}
       />
-      {/* Two rows keep every desktop link visible without increasing the hero overlay. */}
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-6 px-6 sm:px-10 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[48px_40px] lg:gap-x-6 lg:gap-y-0 min-[1400px]:flex">
+      {/* One row, on the same container as page content, so the logo and the
+          CTA line up with the content edges below. Desktop nav starts at
+          1200px — the narrowest width where every link fits on one line. */}
+      <div className="container-x relative z-10 flex h-full items-center justify-between gap-6">
         {/* ── Logo ── */}
         <LocalizedLink
           to="/"
 
-          className="relative flex items-center shrink-0 lg:col-start-1 lg:row-start-1"
-          style={{ width: "140px", height: "48px" }}
+          className="relative flex items-center shrink-0"
+          style={{ width: "72px", height: "48px" }}
         >
           {/* logo_white.png — shown on transparent/hero state */}
           <OptimizedImage
             src="/logo_white.png"
             alt="JU Fair Global"
-            sizes="140px"
+            sizes="72px"
             loading="eager"
             fetchPriority="high"
-            width={140}
+            width={72}
             height={48}
             className={`absolute inset-0 h-full w-full object-contain object-left transition-all duration-[var(--dur-nav)] ease-out-expo ${
               isTransparent
@@ -100,10 +113,10 @@ export function Header() {
           <OptimizedImage
             src="/logo_dark.png"
             alt="JU Fair Global"
-            sizes="140px"
+            sizes="72px"
             loading="eager"
             fetchPriority={isTransparent ? "low" : "high"}
-            width={140}
+            width={72}
             height={48}
             className={`absolute inset-0 h-full w-full object-contain object-left transition-all duration-[var(--dur-nav)] ease-out-expo ${
               !isTransparent
@@ -115,7 +128,7 @@ export function Header() {
 
         {/* ── Desktop Nav Links ── */}
         <nav
-          className="hidden shrink-0 items-center gap-1.5 lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:flex lg:justify-center"
+          className="hidden min-w-0 items-center gap-0.5 min-[1200px]:flex"
           aria-label={tx.mainNav}
         >
           {nav.map((n) => (
@@ -124,7 +137,7 @@ export function Header() {
               to={n.to}
 
               className={`
-                relative whitespace-nowrap px-3 py-2 text-[13px] font-medium tracking-wide rounded-md
+                relative whitespace-nowrap px-2.5 py-2 text-[13px] font-medium rounded-md
                 transition-colors duration-[var(--dur-nav)] ease-out-expo
                 after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
                 after:h-[2px] after:w-0 after:rounded-full
@@ -152,7 +165,7 @@ export function Header() {
         </nav>
 
         {/* ── Desktop Right: Language + CTA ── */}
-        <div className="hidden items-center gap-4 shrink-0 lg:col-start-2 lg:row-start-1 lg:flex">
+        <div className="hidden items-center gap-3 shrink-0 min-[1200px]:flex">
           <LanguageToggle
             lang={lang}
             setLang={setLang}
@@ -164,7 +177,7 @@ export function Header() {
 
             className={`
               inline-flex items-center justify-center whitespace-nowrap
-              h-[38px] px-5 rounded-lg
+              h-[38px] px-4 rounded-lg
               text-[13px] font-semibold tracking-wide
               transition-all duration-[var(--dur-nav)] ease-out-expo
               ${
@@ -180,7 +193,7 @@ export function Header() {
 
         {/* ── Mobile Hamburger ── */}
         <button
-          className={`lg:hidden relative z-10 p-2.5 rounded-lg transition-colors duration-[var(--dur-nav)] ease-out-expo ${
+          className={`min-[1200px]:hidden relative z-10 p-2.5 rounded-lg transition-colors duration-[var(--dur-nav)] ease-out-expo ${
             isTransparent ? "text-white hover:bg-white/10" : "text-slate-700 hover:bg-slate-100"
           }`}
           onClick={() => setOpen(!open)}
@@ -194,7 +207,7 @@ export function Header() {
       {/* The closed mobile drawer is excluded from focus and the accessibility tree. */}
       <div
         inert={!open}
-        className={`lg:hidden absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl
+        className={`min-[1200px]:hidden absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl
           transition-all duration-300 ease-in-out origin-top overflow-hidden
           ${open ? "opacity-100 scale-y-100 pointer-events-auto" : "opacity-0 scale-y-95 pointer-events-none"}
         `}

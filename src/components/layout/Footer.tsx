@@ -1,6 +1,18 @@
 import { OptimizedImage } from "@/components/media/OptimizedImage";
 import { LocalizedLink } from "@/components/navigation/LocalizedLink";
-import { Facebook, Linkedin, Instagram, Mail, MapPin } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Facebook,
+  Linkedin,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  UserRound,
+} from "lucide-react";
+import { EXHIBITION_CONTACT, useCopyWeChat } from "@/components/expo/exhibition-contact-data";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/translations";
 import { WhatsAppIcon, getWhatsAppLink } from "@/components/navigation/WhatsAppIcon";
@@ -164,6 +176,7 @@ export function Footer() {
               <Mail size={16} className="shrink-0 mt-0.5 text-accent" /> {tx.email}
             </li>
           </ul>
+          <FooterExhibitionContact cn={lang === "cn"} />
         </div>
       </div>
       <div className="border-t border-white/10">
@@ -175,5 +188,55 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterExhibitionContact({ cn }: { cn: boolean }) {
+  const { copied, copy } = useCopyWeChat();
+
+  return (
+    <address className="mt-6 border-t border-white/10 pt-5 text-sm not-italic text-white/80"
+    >
+      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/60">
+        {cn ? "展会咨询" : "Exhibition enquiries"}
+      </p>
+      <ul className="space-y-3">
+        <li className="flex gap-2">
+          <UserRound size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
+          <span className="font-semibold text-white">{EXHIBITION_CONTACT.name}</span>
+        </li>
+        <li>
+          <button
+            type="button"
+            onClick={copy}
+            className="group inline-flex cursor-pointer items-center gap-2 text-left transition-colors hover:text-accent"
+          >
+            <MessageCircle size={16} aria-hidden="true" className="shrink-0 text-accent" />
+            <span>
+              {cn ? "微信：" : "WeChat: "}
+              {EXHIBITION_CONTACT.wechat}
+            </span>
+            {copied ? (
+              <Check size={14} aria-hidden="true" className="shrink-0" />
+            ) : (
+              <Copy size={14} aria-hidden="true" className="shrink-0 opacity-60" />
+            )}
+            <span className="sr-only">{cn ? "（复制）" : "(copy)"}</span>
+          </button>
+          <span role="status" className="sr-only">
+            {copied ? (cn ? "已复制" : "Copied") : ""}
+          </span>
+        </li>
+        <li>
+          <a
+            href={EXHIBITION_CONTACT.phoneHref}
+            className="inline-flex items-center gap-2 transition-colors hover:text-accent"
+          >
+            <Phone size={16} aria-hidden="true" className="shrink-0 text-accent" />
+            <span>{EXHIBITION_CONTACT.phone}</span>
+          </a>
+        </li>
+      </ul>
+    </address>
   );
 }

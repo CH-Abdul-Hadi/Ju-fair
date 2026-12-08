@@ -6,6 +6,7 @@ import { upcomingExpos } from "@/lib/content/upcoming-expos";
 import { t } from "@/translations";
 import { getWhatsAppLink } from "@/components/navigation/WhatsAppIcon";
 import type { EnquiryIntent, ExpoEnquiryRequest } from "@/components/expo/ExpoEnquiry";
+import { ExhibitionContact } from "@/components/expo/ExhibitionContact";
 
 const intents: EnquiryIntent[] = ["Exhibit", "Visit as a buyer", "Speak"];
 const emptyFields: Record<string, string> = {
@@ -64,11 +65,12 @@ export default function ExpoEnquiryDialog({
     appliedRequestRef.current = request;
     if (deferredRequestRef.current) {
       // The submission that just settled owns the visible result: keep its
-      // confirmation or error and the visitor's typed message, and only move
-      // the pre-selection to the newly requested expo and intent.
+      // confirmation or error and everything the visitor chose or typed. Only
+      // what the new request names explicitly moves the pre-selection, so a
+      // plain reopen does not reset their chosen intent before a retry.
       deferredRequestRef.current = false;
-      setExpoId(request.expoId ?? "");
-      setIntent(request.intent ?? "Exhibit");
+      if (request.expoId !== undefined) setExpoId(request.expoId);
+      if (request.intent !== undefined) setIntent(request.intent);
       return;
     }
     setExpoId(request.expoId ?? "");
@@ -168,6 +170,7 @@ export default function ExpoEnquiryDialog({
               "请告诉我们您希望如何参与。标有 * 的字段为必填项。",
             )}
           </Dialog.Description>
+          <ExhibitionContact className="mb-6" />
           {confirmedExpo ? (
             <div role="status" className="py-8 text-center">
               <Check size={36} className="mx-auto mb-4 text-primary" aria-hidden="true" />

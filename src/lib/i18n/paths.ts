@@ -54,7 +54,10 @@ export const ROUTES = [
   "/upcoming-exhibitions",
   "/edrr-2027",
   "/global-data-week-2027",
-  "/agritech-china-2027",
+  "/china-international-import-expo-2027",
+  "/yiwu-fair-2027",
+  "/shanghai-textile-exhibition-2027",
+  "/shanghai-bus-metro-exhibition-2027",
   "/experience",
   "/global-network",
   "/partner",
@@ -68,7 +71,9 @@ export const ROUTES = [
   ...EXHIBITION_ROUTES,
 ] as const;
 
-export type RoutePath = (typeof ROUTES)[number];
+// Retired event URLs remain valid redirect destinations, but are not indexed.
+export const LEGACY_ROUTES = ["/agritech-china-2027"] as const;
+export type RoutePath = (typeof ROUTES)[number] | (typeof LEGACY_ROUTES)[number];
 
 /** The Chinese path prefix. English is served unprefixed, as the default. */
 export const CN_PREFIX = "/cn";

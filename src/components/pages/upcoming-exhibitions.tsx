@@ -21,6 +21,7 @@ import { upcomingExpos, expoHash } from "@/lib/content/upcoming-expos";
 import { useLanguage } from "@/hooks/useLanguage";
 import { ExpoEnquiryProvider, useExpoEnquiry } from "@/components/expo/ExpoEnquiry";
 import { ExpoHashRedirect } from "@/components/expo/ExpoHashRedirect";
+import { ExhibitionContact } from "@/components/expo/ExhibitionContact";
 
 import "@/styles/exhibitions.css";
 
@@ -40,12 +41,28 @@ function UpcomingExhibitionsContent() {
   const copy = (en: string, zh: string) => (cn ? zh : en);
   const [industry, setIndustry] = useState("all");
   const [time, setTime] = useState("upcoming");
-  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  // Every listed event is in China, so "today" is the event-local date in
+  // Shanghai. Using one fixed timezone also makes the server render and the
+  // visitor's hydration agree, whatever the visitor's own timezone.
+  const [today] = useState(() =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date()),
+  );
   const filtered = upcomingExpos.filter(
     (event) =>
       (industry === "all" || industry === event.industry) &&
-      (time === "all" || (time === "upcoming" ? event.end >= today : event.end < today)),
+      (time === "all" ||
+        (time === "upcoming"
+          ? event.end === null || event.end >= today
+          : event.end !== null && event.end < today)),
   );
+  const industries = [
+    { value: "rescue", label: copy("Emergency & Rescue", "应急救援") },
+    { value: "technology", label: copy("Digital Technology", "数字技术") },
+    { value: "trade", label: copy("International Trade", "国际贸易") },
+    { value: "consumer", label: copy("Consumer Goods", "消费品") },
+    { value: "textile", label: copy("Textiles & Apparel", "纺织与服装") },
+    { value: "transport", label: copy("Transport & Mobility", "交通与出行") },
+  ];
   const services = [
     { icon: Store, text: copy("Exhibition Booth Consultation", "展位咨询") },
     { icon: Users, text: copy("International Delegation Support", "国际代表团支持") },
@@ -158,17 +175,35 @@ function UpcomingExhibitionsContent() {
           id="featured-exhibitions"
           aria-labelledby="featured-title"
         >
+          <div className="exhibitions-section-heading">
+            <div>
+              <h2 id="featured-title">
+                {copy(
+                  "JU FAIR GLOBAL | Partner Exhibitions 2027",
+                  "JU FAIR GLOBAL | 2027 合作展会",
+                )}
+              </h2>
+              <p>
+                {copy(
+                  "Six selected exhibitions for international exhibitors, buyers and industry professionals.",
+                  "六场精选展会，面向国际参展商、买家及行业专业人士。",
+                )}
+              </p>
+            </div>
+            <ExhibitionContact className="exhibitions-heading-contact" />
+          </div>
           <div className="exhibitions-toolbar">
-            <h2 id="featured-title">{copy("Featured exhibitions", "精选展会")}</h2>
             <div className="exhibitions-filters">
               <label>
                 {copy("Industry:", "行业：")}
                 <span>
                   <select value={industry} onChange={(e) => setIndustry(e.target.value)}>
                     <option value="all">{copy("All Industries", "所有行业")}</option>
-                    <option value="rescue">{copy("Emergency & Rescue", "应急救援")}</option>
-                    <option value="technology">{copy("Digital Technology", "数字技术")}</option>
-                    <option value="agriculture">{copy("Agriculture", "农业")}</option>
+                    {industries.map(({ value, label }) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
                   </select>
                   <ChevronDown size={15} />
                 </span>
@@ -213,7 +248,11 @@ function UpcomingExhibitionsContent() {
                     height={300}
                   />
                   <span className="exhibition-status">
-                    {event.end >= today ? copy("Upcoming", "即将举办") : copy("Past", "已结束")}
+                    {event.end === null
+                      ? copy("Dates to be confirmed", "日期待确认")
+                      : event.end >= today
+                        ? copy("Upcoming", "即将举办")
+                        : copy("Past", "已结束")}
                   </span>
                   <div className="exhibition-cover-title">
                     <strong>{event.banner}</strong>
@@ -229,11 +268,14 @@ function UpcomingExhibitionsContent() {
                     </span>
                     <span>
                       <MapPin size={16} />
-                      {event.city[l]}
+                      <span>
+                        {event.venue?.[l] ?? event.city[l]}
+                        {event.venue && <small className="exhibition-city">{event.city[l]}</small>}
+                      </span>
                     </span>
                   </div>
                   <ul className="exhibition-tags">
-                    {event.tags[l].map((tag) => (
+                    {event.tags[l].slice(0, 3).map((tag) => (
                       <li key={tag}>{tag}</li>
                     ))}
                   </ul>

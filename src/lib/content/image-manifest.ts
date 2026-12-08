@@ -139,5 +139,47 @@ export const imageManifest = {
     "avif": "/media/home-hero-mobile-480.46d5a79f3c24.avif 480w, /media/home-hero-mobile-768.2a6d55d41492.avif 768w, /media/home-hero-mobile-886.bc00b584ce17.avif 886w",
     "webp": "/media/home-hero-mobile-480.db9fcebd3580.webp 480w, /media/home-hero-mobile-768.f4528343a3e1.webp 768w, /media/home-hero-mobile-886.71a08ef73c5b.webp 886w",
     "src": "/media/home-hero-mobile-886.71a08ef73c5b.webp"
+  },
+  "/images/partners/edrr-2027.webp": {
+    "width": 1200,
+    "height": 800,
+    "avif": "",
+    "webp": "/media/edrr-2027-480.2b36094f974e.webp 480w, /media/edrr-2027-768.647a82e11f2d.webp 768w, /media/edrr-2027-1200.66b1e5b66778.webp 1200w",
+    "src": "/media/edrr-2027-1200.66b1e5b66778.webp"
+  },
+  "/images/partners/dataweek-2027.webp": {
+    "width": 1200,
+    "height": 800,
+    "avif": "",
+    "webp": "/media/dataweek-2027-480.523c77ac29f8.webp 480w, /media/dataweek-2027-768.3b321c0221f3.webp 768w, /media/dataweek-2027-1200.71d93f7c504c.webp 1200w",
+    "src": "/media/dataweek-2027-1200.71d93f7c504c.webp"
+  },
+  "/images/partners/ciie-2027.webp": {
+    "width": 1200,
+    "height": 800,
+    "avif": "",
+    "webp": "/media/ciie-2027-480.51f2e0d10cfc.webp 480w, /media/ciie-2027-768.513de97c3525.webp 768w, /media/ciie-2027-1200.14db0bf22500.webp 1200w",
+    "src": "/media/ciie-2027-1200.14db0bf22500.webp"
+  },
+  "/images/partners/yiwu-2027.webp": {
+    "width": 1200,
+    "height": 800,
+    "avif": "",
+    "webp": "/media/yiwu-2027-480.79b07123aac1.webp 480w, /media/yiwu-2027-768.3c66cf84689c.webp 768w, /media/yiwu-2027-1200.dacce29d2dd7.webp 1200w",
+    "src": "/media/yiwu-2027-1200.dacce29d2dd7.webp"
+  },
+  "/images/partners/textile-2027.webp": {
+    "width": 1200,
+    "height": 800,
+    "avif": "",
+    "webp": "/media/textile-2027-480.8c79bf94bfa0.webp 480w, /media/textile-2027-768.fb682f3237b2.webp 768w, /media/textile-2027-1200.6e9a53930023.webp 1200w",
+    "src": "/media/textile-2027-1200.6e9a53930023.webp"
+  },
+  "/images/partners/busmetro-2027.webp": {
+    "width": 1200,
+    "height": 800,
+    "avif": "",
+    "webp": "/media/busmetro-2027-480.0c78be8d4c78.webp 480w, /media/busmetro-2027-768.c840786a7885.webp 768w, /media/busmetro-2027-1200.542169f084a8.webp 1200w",
+    "src": "/media/busmetro-2027-1200.542169f084a8.webp"
   }
 } as const;

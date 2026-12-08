@@ -1,10 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ExpoDetailPage } from "@/components/pages/expo-detail";
-import { seoHead } from "@/lib/seo/seo";
-import { redirectLegacyLang } from "@/lib/i18n/langRedirect";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/agritech-china-2027")({
-  beforeLoad: ({ search }) => redirectLegacyLang("/agritech-china-2027", search),
-  head: () => seoHead("/agritech-china-2027", "en"),
-  component: () => <ExpoDetailPage eventId="agritech" />,
+  beforeLoad: ({ search }) => {
+    // Forward campaign and tracking parameters (utm_* etc.); only the legacy
+    // `lang` switch is consumed here.
+    const { lang, ...rest } = search as Record<string, unknown>;
+    throw redirect({
+      to: lang === "cn" ? "/cn/upcoming-exhibitions" : "/upcoming-exhibitions",
+      search: rest as never,
+      hash: "featured-exhibitions",
+      replace: true,
+      statusCode: 301,
+    });
+  },
 });
