@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 export const EXHIBITION_CONTACT = {
   name: "Justina Han",
   initials: "JH",
+  email: "justinahan@jufairglobal.com",
   wechat: "Justina_Han",
   phone: "+86 189 1690 9892",
   phoneHref: "tel:+8618916909892",

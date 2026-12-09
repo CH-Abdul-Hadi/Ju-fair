@@ -170,7 +170,7 @@ export default function ExpoEnquiryDialog({
               "请告诉我们您希望如何参与。标有 * 的字段为必填项。",
             )}
           </Dialog.Description>
-          <ExhibitionContact className="mb-6" />
+          <ExhibitionContact className="mb-6" showEmail />
           {confirmedExpo ? (
             <div role="status" className="py-8 text-center">
               <Check size={36} className="mx-auto mb-4 text-primary" aria-hidden="true" />

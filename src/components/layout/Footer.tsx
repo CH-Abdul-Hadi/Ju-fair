@@ -16,6 +16,7 @@ import { EXHIBITION_CONTACT, useCopyWeChat } from "@/components/expo/exhibition-
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/translations";
 import { WhatsAppIcon, getWhatsAppLink } from "@/components/navigation/WhatsAppIcon";
+import "@/styles/footer.css";
 
 export function Footer() {
   const { lang } = useLanguage();
@@ -39,10 +40,22 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-primary text-primary-foreground mt-20">
-      <div className="container-x py-14 grid gap-10 md:grid-cols-4">
-        <div>
-          <div className="mb-4">
+    <footer className="site-footer relative isolate overflow-hidden bg-primary text-primary-foreground">
+      <OptimizedImage
+        deferUntilVisible
+        src="/hero.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[480px] w-full object-cover object-center [mask-image:linear-gradient(to_bottom,transparent,black_35%)] md:h-full md:[mask-image:none]"
+        sizes="max(100vw, 960px)"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#052b59]/60"
+      />
+      <div className="site-footer-main container-x py-14 grid gap-10 md:grid-cols-4">
+        <div className="site-footer-brand">
+          <div className="site-footer-logo mb-4">
             <OptimizedImage
               src="/logo_dark.png"
               alt="JU Fair Global"
@@ -54,8 +67,8 @@ export function Footer() {
               className="h-16 w-auto object-contain brightness-0 invert"
             />
           </div>
-          <p className="text-sm text-white/80 leading-relaxed">{tx.tagline}</p>
-          <div className="flex gap-4 mt-7">
+          <p className="site-footer-tagline text-sm text-white/80 leading-relaxed">{tx.tagline}</p>
+          <div className="site-footer-socials flex gap-4 mt-7">
             {socials.map((s) => (
               <a
                 key={s.name}
@@ -149,7 +162,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="site-footer-contact">
           <h3 className="text-accent font-display font-semibold mb-4 text-sm uppercase tracking-wider">
             {tx.contactInfo}
           </h3>
@@ -180,7 +193,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x py-5 text-xs text-white/60 flex flex-col md:flex-row justify-between gap-2">
+        <div className="site-footer-bottom container-x py-5 text-xs text-white/60 flex flex-col md:flex-row justify-between gap-2">
           <span>
             © {new Date().getFullYear()} {tx.copyright}
           </span>
@@ -195,8 +208,7 @@ function FooterExhibitionContact({ cn }: { cn: boolean }) {
   const { copied, copy } = useCopyWeChat();
 
   return (
-    <address className="mt-6 border-t border-white/10 pt-5 text-sm not-italic text-white/80"
-    >
+    <address className="site-footer-enquiries mt-6 border-t border-white/10 pt-5 text-sm not-italic text-white/80">
       <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/60">
         {cn ? "展会咨询" : "Exhibition enquiries"}
       </p>

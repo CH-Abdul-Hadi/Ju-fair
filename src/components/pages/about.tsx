@@ -1,201 +1,138 @@
+﻿import { ArrowRight, CalendarDays, ChartNoAxesColumnIncreasing, Gem, Eye, Flag, Globe2, Handshake, Scale, Target, Users } from "lucide-react";
+import { SiteLayout } from "@/components/layout/SiteLayout";
+import { PageBreadcrumb } from "@/components/layout/PageBreadcrumb";
+import { LocalizedLink } from "@/components/navigation/LocalizedLink";
 import { OptimizedImage } from "@/components/media/OptimizedImage";
-
-import { SiteLayout, PageHero } from "@/components/layout/SiteLayout";
-import { SectionTitle } from "@/components/sections/SectionTitle";
-import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { RevealGroup, RevealItem, useRevealGroup } from "@/components/motion/RevealGroup";
-import { Tilt } from "@/components/motion/Tilt";
-import { SectionDivider } from "@/components/sections/SectionDivider";
+import { NetworkSections } from "@/components/pages/global-network";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/translations";
+import "@/styles/about.css";
 
-import { Target, Eye, Shield, Users, Sparkles, CheckCircle2, Globe2 } from "lucide-react";
-
-const valueIcons = [Sparkles, Shield, Globe2, Target];
-
-/**
- * The timeline's connecting rail. Scales out from the left when the enclosing
- * RevealGroup becomes visible, so the line appears to be drawn rather than
- * simply switched on. Desktop only — on mobile the events stack vertically and
- * there is no horizontal run to connect.
- */
-function TimelineRail() {
-  const visible = useRevealGroup();
-  return (
-    <div
-      aria-hidden="true"
-      className={`hidden md:block absolute top-[28px] left-[10%] right-[10%] h-[2px] origin-left border-t-2 border-dashed bg-white/20 transition-transform duration-[1200ms] ease-out-expo ${
-        visible ? "scale-x-100" : "scale-x-0"
-      }`}
-    />
-  );
-}
+const valueIcons = [Gem, Scale, Users, ChartNoAxesColumnIncreasing];
+const summaryIcons = [CalendarDays, Handshake, Globe2, ChartNoAxesColumnIncreasing];
+const timelineIcons = [Flag, CalendarDays, Globe2, ChartNoAxesColumnIncreasing];
 
 export function AboutPage() {
   const { lang } = useLanguage();
-  const tx = t(lang).about;
+  const copy = t(lang);
+  const tx = copy.about;
 
   return (
-    <SiteLayout>
-      <PageHero eyebrow={tx.hero.eyebrow} title={tx.hero.title} subtitle={tx.hero.subtitle} />
-
-      {/* ─── COMPANY STORY ─── */}
-      <section className="section-pad bg-surface">
-        <div className="container-x grid gap-16 lg:grid-cols-2 items-center">
-          <ScrollReveal direction="left">
-            <div>
-              <SectionTitle eyebrow={tx.story.eyebrow} title={tx.story.title} align="left" />
-              <div className="mt-8 space-y-5 text-[17px] text-muted-foreground leading-[1.7]">
-                <p>{tx.story.p1}</p>
-                <p>{tx.story.p2}</p>
-                {tx.story.missionStatement && (
-                  <div className="mt-6 border-l-4 border-accent pl-4 py-2 italic bg-surface/50 rounded-r-lg font-medium text-primary">
-                    "{tx.story.missionStatement}"
-                  </div>
-                )}
-              </div>
-              <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {tx.story.highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <CheckCircle2 size={18} className="text-accent-text" />
-                    <span className="font-semibold text-primary text-[15px]">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal direction="right" delay={150}>
-            <div className="relative">
-              {/* Decorative background shape */}
-              <div className="absolute -inset-4 bg-primary/5 rounded-[24px] transform -rotate-3 transition-transform duration-500 hover:rotate-0" />
-              <OptimizedImage
-                src="/Expo/expo2.jpeg"
-                sizes="(min-width: 1024px) 45vw, 92vw"
-                alt="JU Fair Global team hosting international delegates at a trade exhibition"
-                width={900}
-                height={450}
-                loading="lazy"
-                decoding="async"
-                className="relative rounded-[18px] shadow-[0_20px_50px_rgba(11,61,145,0.15)] object-cover w-full h-[450px]"
-              />
-            </div>
-          </ScrollReveal>
+    <SiteLayout className="about-page overflow-x-clip">
+      <section className="about-hero" aria-labelledby="about-title">
+        <OptimizedImage
+          src="/Expo/expo2.jpeg"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 768px) 75vw, 100vw"
+          className="about-hero-photo"
+        />
+        <svg className="about-hero-shape" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="about-hero-navy" x1="0" y1="0" x2="1" y2="1"><stop stopColor="var(--primary-dark)" /><stop offset="1" stopColor="var(--primary)" /></linearGradient></defs>
+          <path d="M0 0H1030C865 76 746 190 624 342C510 483 334 514 0 470Z" fill="url(#about-hero-navy)" />
+          <path d="M0 470C334 514 510 483 624 342C746 190 865 76 1030 0" stroke="var(--accent)" strokeWidth="5" fill="none" opacity="0.7" />
+          <path d="M0 470C235 505 380 491 490 455C355 497 196 499 0 493Z" fill="var(--accent)" />
+        </svg>
+        <div className="about-container about-hero-content">
+          <PageBreadcrumb className="about-breadcrumb" />
+          <p className="about-eyebrow">{tx.hero.eyebrow}</p>
+          <h1 id="about-title">JU Fair <span>Global</span></h1>
+          <p className="about-hero-description">{tx.hero.subtitle}</p>
+          <div className="about-hero-actions">
+            <LocalizedLink to="/services" className="about-button about-button-gold">{copy.nav.services}<ArrowRight size={17} aria-hidden="true" /></LocalizedLink>
+            <LocalizedLink to="/contact" className="about-button about-button-outline">{copy.nav.contact}<ArrowRight size={17} aria-hidden="true" /></LocalizedLink>
+          </div>
         </div>
       </section>
 
-      <SectionDivider from="var(--color-surface)" to="var(--color-surface-sunken)" />
+      <section className="about-story" aria-labelledby="about-story-title">
+        <div className="about-container">
+          <div className="about-story-grid">
+            <div>
+              <p className="about-eyebrow">{tx.story.eyebrow}</p>
+              <h2 id="about-story-title">{lang === "en" ? <>Building Bridges<br />in Global Trade</> : tx.story.title}</h2>
+              <span className="about-title-rule" aria-hidden="true" />
+              <p>{tx.story.p1}</p>
+              <p>{tx.story.p2}</p>
+              <p className="about-story-quote">{tx.story.missionStatement}</p>
+            </div>
+            <div className="about-story-photo-wrap">
+              <OptimizedImage
+                src="/Expo/expo1.jpeg"
+                alt="International delegates gathered at a trade exhibition pavilion"
+                width={1038}
+                height={692}
+                loading="lazy"
+                sizes="(min-width: 1024px) 48vw, 94vw"
+                className="about-story-photo"
+              />
+            </div>
+          </div>
+          <ul className="about-summary">
+            {tx.story.summary.map((item, index) => {
+              const Icon = summaryIcons[index];
+              return <li key={item.label}><Icon size={32} strokeWidth={1.6} aria-hidden="true" /><div><span>{item.label}</span><strong>{item.value}</strong></div></li>;
+            })}
+          </ul>
+          <LocalizedLink to="/about" hash="global-network" className="about-network-jump">{copy.globalNetwork.hero.title}<ArrowRight size={16} aria-hidden="true" /></LocalizedLink>
+        </div>
+      </section>
 
-      {/* ─── MISSION & VISION ─── */}
-      <section className="section-pad bg-surface-sunken">
-        <div className="container-x">
-          <ScrollReveal>
-            <SectionTitle
-              eyebrow={tx.mission.eyebrow}
-              title={tx.mission.title}
-              description={tx.mission.description}
-            />
-          </ScrollReveal>
-          <div className="grid gap-8 md:grid-cols-2 mt-16">
-            {tx.mission.cards.map((card, i) => {
-              const Icon = i === 0 ? Target : Eye;
-              return (
-                <ScrollReveal key={card.title} delay={i * 150} direction="up">
-                  <div className="card-elevated group p-10 h-full bg-white relative overflow-hidden">
-                    {/* Decorative faint icon in background */}
-                    <Icon
-                      size={160}
-                      className="absolute -bottom-10 -right-10 text-primary/[0.03] transition-transform duration-500 group-hover:scale-110 group-hover:text-primary/[0.05]"
-                    />
-
-                    <div className="relative z-10">
-                      <div className="icon-chip mb-6">
-                        <Icon size={24} />
-                      </div>
-                      <h3 className="text-[24px] font-bold text-primary">{card.title}</h3>
-                      <p className="mt-4 text-[16px] text-muted-foreground leading-[1.7]">
-                        {card.desc}
-                      </p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              );
+      <section className="about-mission" aria-labelledby="about-mission-title">
+        <div className="about-mission-panel">
+          <div className="about-section-heading">
+            <p className="about-eyebrow">{tx.mission.eyebrow}</p>
+            <h2 id="about-mission-title">{tx.mission.title}</h2>
+            <p>{tx.mission.description}</p>
+          </div>
+          <div className="about-mission-grid">
+            {tx.mission.cards.map((item, index) => {
+              const Icon = index === 0 ? Target : Eye;
+              return <article className="about-purpose-card" key={item.title}>
+                <span className="about-purpose-icon"><Icon size={38} strokeWidth={1.6} aria-hidden="true" /></span>
+                <div><h3>{item.title}</h3><p>{item.desc}</p></div>
+                <svg viewBox="0 0 600 42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9C120 0 160 55 300 35C430 12 510 30 600 15V42H0Z" fill="#e3f2ff" /><path d="M0 21C130 5 180 53 310 41C430 26 530 42 600 24V42H0Z" fill="#f4faff" /></svg>
+              </article>;
             })}
           </div>
         </div>
       </section>
 
-      {/* ─── CORE VALUES ─── */}
-      <section className="section-pad bg-surface">
-        <div className="container-x">
-          <ScrollReveal>
-            <SectionTitle variant="split" eyebrow={tx.values.eyebrow} title={tx.values.title} />
-          </ScrollReveal>
-          <RevealGroup className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-16">
-            {tx.values.items.map((v, i) => {
-              const Icon = valueIcons[i];
-              return (
-                <RevealItem key={v.title} index={i} step={100} direction="up">
-                  <Tilt className="group">
-                    <div className="card-elevated text-center p-10 h-full border-transparent hover:border-accent/30">
-                      <div className="icon-chip mx-auto mb-6 !rounded-full">
-                        <Icon size={24} />
-                      </div>
-                      <h3 className="text-[20px] font-bold text-primary">{v.title}</h3>
-                      <p className="mt-3 text-[15px] text-muted-foreground leading-[1.6]">
-                        {v.desc}
-                      </p>
-                    </div>
-                  </Tilt>
-                </RevealItem>
-              );
+      <section className="about-values" aria-labelledby="about-values-title">
+        <div className="about-container">
+          <div className="about-section-heading">
+            <p className="about-eyebrow">{tx.values.eyebrow}</p>
+            <h2 id="about-values-title">{tx.values.title}</h2>
+            <span className="about-title-rule" aria-hidden="true" />
+          </div>
+          <div className="about-values-grid">
+            {tx.values.items.map((item, index) => {
+              const Icon = valueIcons[index];
+              return <article className="about-value-card" key={item.title}><Icon size={44} strokeWidth={1.5} aria-hidden="true" /><h3>{item.title}</h3><p>{item.desc}</p></article>;
             })}
-          </RevealGroup>
+          </div>
         </div>
       </section>
 
-      {/* ─── HORIZONTAL TIMELINE ─── */}
-      <section className="section-pad bg-primary text-white overflow-hidden relative">
-        <div
-          className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="container-x relative z-10">
-          <ScrollReveal>
-            <div className="text-center">
-              <p className="eyebrow-light inline-block">{tx.timeline.eyebrow}</p>
-              <h2 className="text-title font-bold text-white mt-2">{tx.timeline.title}</h2>
-              <p className="mt-4 text-lede text-white/70 max-w-2xl mx-auto">
-                {tx.timeline.subtitle}
-              </p>
-              <div className="mt-5 h-1 w-12 rounded-full bg-accent mx-auto" />
-            </div>
-          </ScrollReveal>
-
-          <RevealGroup className="mt-20 relative" threshold={0.2}>
-            {/* The rail draws itself from the same trigger that cascades the
-                year nodes, so the line always arrives just ahead of them
-                instead of each running an independent observer. */}
-            <TimelineRail />
-
-            <div className="grid gap-12 md:gap-6 md:grid-cols-4 relative z-10">
-              {tx.timeline.events.map((e, i) => (
-                <RevealItem key={e.year} index={i} step={150} direction="up">
-                  <div className="text-center group">
-                    <div className="w-14 h-14 rounded-full bg-primary border-4 border-white shadow-[0_4px_20px_rgba(0,0,0,.2)] text-accent font-bold text-[18px] grid place-items-center mx-auto relative transition-transform duration-300 ease-out-soft group-hover:-translate-y-2 group-hover:shadow-[0_8px_30px_rgba(245,166,35,.4)] group-hover:bg-white">
-                      {e.year}
-                    </div>
-                    <h3 className="mt-6 text-[20px] font-bold text-white">{e.t}</h3>
-                    <p className="mt-3 text-[15px] text-white/70 leading-[1.6] px-2">{e.d}</p>
-                  </div>
-                </RevealItem>
-              ))}
-            </div>
-          </RevealGroup>
+      <section className="about-timeline" aria-labelledby="about-timeline-title">
+        <OptimizedImage src="/images/why-choose-globe.webp" alt="" aria-hidden="true" width={1100} height={733} loading="lazy" className="about-timeline-globe" sizes="50vw" />
+        <div className="about-container">
+          <div className="about-section-heading">
+            <p className="about-eyebrow">{tx.timeline.eyebrow}</p>
+            <h2 id="about-timeline-title">{tx.timeline.title}</h2>
+            <p>{tx.timeline.subtitle}</p>
+          </div>
+          <ol className="about-timeline-events">
+            {tx.timeline.events.map((item, index) => {
+              const Icon = timelineIcons[index];
+              return <li key={item.year}><span className="about-timeline-icon"><Icon size={25} strokeWidth={1.7} aria-hidden="true" /></span><p className="about-timeline-year">{item.year}</p><h3>{item.t}</h3><p>{item.d}</p></li>;
+            })}
+          </ol>
         </div>
       </section>
+      <NetworkSections />
     </SiteLayout>
   );
 }

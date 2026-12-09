@@ -1,4 +1,4 @@
-import { Check, Copy, MessageCircle, Phone } from "lucide-react";
+import { Check, Copy, Mail, MessageCircle, Phone } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { EXHIBITION_CONTACT, useCopyWeChat } from "@/components/expo/exhibition-contact-data";
 
@@ -10,9 +10,11 @@ import { EXHIBITION_CONTACT, useCopyWeChat } from "@/components/expo/exhibition-
 export function ExhibitionContact({
   tone = "light",
   className = "",
+  showEmail = false,
 }: {
   tone?: "light" | "dark";
   className?: string;
+  showEmail?: boolean;
 }) {
   const { lang } = useLanguage();
   const cn = lang === "cn";
@@ -79,6 +81,15 @@ export function ExhibitionContact({
           <span className={muted}>{cn ? "电话" : "Phone"}</span>
           <span className="font-semibold whitespace-nowrap">{EXHIBITION_CONTACT.phone}</span>
         </a>
+        {showEmail && (
+          <a
+            href={`mailto:${EXHIBITION_CONTACT.email}`}
+            className={`inline-flex min-h-11 min-w-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-colors sm:col-span-2 ${chip} ${focus}`}
+          >
+            <Mail size={16} aria-hidden="true" className="shrink-0 text-accent" />
+            <span className="min-w-0 break-all font-semibold">{EXHIBITION_CONTACT.email}</span>
+          </a>
+        )}
       </div>
     </address>
   );

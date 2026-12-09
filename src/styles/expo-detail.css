@@ -1,4 +1,4 @@
-.expo-detail {
+﻿.expo-detail {
   background: var(--color-surface);
   color: var(--color-primary);
 }
@@ -127,9 +127,6 @@
 .expo-detail-photo-caption span {
   font-size: 0.875rem;
   color: #e1ecfa;
-}
-.expo-detail-layout > footer {
-  margin-top: 0;
 }
 .expo-detail-hero {
   background: linear-gradient(115deg, #063783, #003b91 70%, #07367a);

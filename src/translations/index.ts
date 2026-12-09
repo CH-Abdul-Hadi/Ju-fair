@@ -6,7 +6,7 @@ const translations = {
       home: "Home",
       about: "About Us",
       services: "Our Services",
-      experience: "Our Experience",
+      experience: "Experience",
       upcomingExhibitions: "Upcoming Exhibitions",
       globalNetwork: "Global Network",
       partner: "Become Our Partner",
@@ -197,6 +197,12 @@ const translations = {
       },
       story: {
         eyebrow: "Company Background",
+        summary: [
+          { label: "Established", value: "2022" },
+          { label: "Verified Buyers", value: "3,000+" },
+          { label: "Headquarters", value: "Shanghai, China" },
+          { label: "Core Focus", value: "B2B Matchmaking" },
+        ],
         title: "Building Bridges in Global Trade",
         p1: "Founded as an exhibition services division, JU Fair Global was built from extensive experience in international trade, logistics, sourcing, and cross-border business.",
         p2: "We identified a critical challenge: Buyers and suppliers were not connecting effectively during trade events. Creating JU Fair Global bridged this gap, offering structured recruitment, qualified matchmaking, and end-to-end event support.",
@@ -458,6 +464,7 @@ const translations = {
         tradeCorridor: "Trade Corridor",
         hint: "Hover node for hub insights",
         selectHub: "View hub details",
+        clearSelection: "Close hub details",
       },
       hubs: {
         shanghai: { label: "JU Fair Global HQ (Shanghai)", region: "East Asia", buyers: "1,200+ Global Partners" },
@@ -1135,6 +1142,12 @@ const translations = {
       },
       story: {
         eyebrow: "公司背景",
+        summary: [
+          { label: "成立于", value: "2022" },
+          { label: "认证买家", value: "3,000+" },
+          { label: "总部", value: "中国上海" },
+          { label: "核心服务", value: "B2B 商务配对" },
+        ],
         title: "架构全球贸易的桥梁",
         p1: "作为展览服务部门创立，JU Fair Global深植于国际贸易、物流、采购及跨境商业领域的丰富经验。",
         p2: "我们发现了一个关键痛点：买家与供应商在展会期间无法有效对接。我们创建 JU Fair Global 弥合这一差距，提供结构化招募、合格配对以及端到端活动支持。",
@@ -1390,6 +1403,7 @@ const translations = {
         tradeCorridor: "贸易通道",
         hint: "悬停节点查看枢纽详情",
         selectHub: "查看枢纽详情",
+        clearSelection: "关闭枢纽详情",
       },
       hubs: {
         shanghai: { label: "JU Fair Global 总部（上海）", region: "东亚", buyers: "1,200+ 全球合作伙伴" },

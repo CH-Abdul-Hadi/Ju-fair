@@ -1,0 +1,61 @@
+/* Shares the home page rhythm: container-x width, section-pad spacing,
+   the .eyebrow label and the --text-section heading scale. */
+.why-choose-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 96px;
+  background: var(--surface-sunken);
+}
+.why-choose-container { position: relative; max-width: 1200px; margin-inline: auto; padding-inline: 1.25rem; }
+.why-choose-globe {
+  position: absolute;
+  z-index: -1;
+  top: -24px;
+  right: -20px;
+  width: 50%;
+  height: 420px;
+  object-fit: contain;
+  object-position: center top;
+  opacity: 0.45;
+  mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
+  pointer-events: none;
+}
+.why-choose-heading { position: relative; max-width: 640px; }
+.why-choose-eyebrow { margin-bottom: 12px; color: var(--accent-text); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.why-choose-heading h2 { color: var(--accent-ink); font: 800 var(--text-section)/1.15 var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+.why-choose-heading h2 span { color: var(--accent-text); }
+.why-choose-description { max-width: 62ch; margin-top: 16px; color: var(--muted-foreground); font-size: var(--text-lede); line-height: 1.6; }
+.why-choose-photos { position: relative; display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 5px; margin: 40px 24px 0; }
+.why-choose-photo { position: relative; z-index: 1; height: 200px; border: 3px solid white; border-radius: 13px; transform: skewX(-16deg); overflow: hidden; }
+.why-choose-photo img { width: 100%; height: 100%; object-fit: cover; transform: skewX(16deg) scale(1.22); }
+.why-choose-photos::before, .why-choose-photos::after { content: ""; position: absolute; z-index: 2; width: 70px; height: 48px; transform: skewX(-16deg); pointer-events: none; }
+.why-choose-photos::before { top: -3px; left: 6px; border-top: 7px solid var(--accent); border-left: 10px solid var(--accent); border-top-left-radius: 22px; }
+.why-choose-photos::after { bottom: -3px; right: 6px; border-bottom: 7px solid var(--accent); border-right: 10px solid var(--accent); border-bottom-right-radius: 22px; }
+.why-choose-benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
+.why-choose-benefits li { position: relative; display: flex; gap: 16px; align-items: flex-start; min-width: 0; }
+.why-choose-benefits li:not(:last-child)::after { content: ""; position: absolute; top: 8px; bottom: 0; right: -14px; width: 1px; background: color-mix(in oklch, var(--accent) 65%, transparent); }
+.why-choose-benefit-icon { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; color: var(--accent-text); background: linear-gradient(135deg, #fff9ec, #ffedbd); }
+.why-choose-benefit-icon svg { width: 26px; height: 26px; }
+.why-choose-benefits h3 { margin-top: 2px; color: var(--accent-ink); font: 700 17px/1.3 var(--font-display); }
+.why-choose-benefits p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--muted-foreground); }
+
+@media (max-width: 1023px) {
+  .why-choose-globe { width: 66%; height: 380px; right: -100px; opacity: 0.25; }
+  .why-choose-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-inline: 20px; }
+  .why-choose-photo { height: 190px; transform: skewX(-10deg); }
+  .why-choose-photo img { transform: skewX(10deg) scale(1.15); }
+  .why-choose-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; margin-top: 36px; }
+  .why-choose-benefits li:nth-child(2)::after { display: none; }
+}
+@media (max-width: 767px) {
+  .why-choose-section { padding-block: 60px; }
+}
+@media (max-width: 599px) {
+  .why-choose-globe { top: 34px; right: -130px; width: 100%; height: 300px; opacity: 0.15; }
+  .why-choose-photos { margin: 28px 10px 0; gap: 6px; }
+  .why-choose-photo { height: 128px; border-width: 2px; border-radius: 9px; }
+  .why-choose-benefits { grid-template-columns: 1fr; gap: 24px; margin-top: 30px; }
+  .why-choose-benefits li::after { display: none; }
+  .why-choose-photos::before, .why-choose-photos::after { width: 48px; height: 36px; }
+}

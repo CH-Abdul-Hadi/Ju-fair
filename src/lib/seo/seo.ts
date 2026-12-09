@@ -210,10 +210,10 @@ const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
 
   "/about": {
     en: {
-      title: "About JU Fair Global | Trade Fair Buyer Recruitment, Shanghai",
+      title: "About Us & Global Network | JU Fair Global",
       description:
-        "Meet JU Fair Global in Shanghai, China. Learn about our approach to international buyer recruitment, business matchmaking and exhibition sales representation.",
-      ogTitle: "About JU Fair Global",
+        "Meet JU Fair Global in Shanghai. Explore our story, values and global network connecting international buyers with exhibition and business opportunities.",
+      ogTitle: "About Us & Global Network — JU Fair Global",
       ogDescription:
         "A Shanghai exhibition services company built to turn trade events into long-term business.",
       keywords: [
@@ -223,10 +223,10 @@ const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
       ],
     },
     cn: {
-      title: "关于我们 — 上海展会服务公司 | JU Fair Global",
+      title: "关于我们与全球网络 | JU Fair Global",
       description:
-        "JU Fair Global 于 2022 年成立于上海，隶属 JU GLOBAL，专为解决买家与供应商在展会上无法有效对接的问题。了解我们的使命、愿景与核心价值观。",
-      ogTitle: "关于 JU Fair Global",
+        "JU Fair Global 于 2022 年成立于上海，隶属 JU GLOBAL。了解我们的使命、愿景、核心价值观与全球网络，探索国际买家邀约、商务配对与展会服务。",
+      ogTitle: "关于我们与全球网络 — JU Fair Global",
       ogDescription: "一家上海展会服务公司，致力于把一次展会转化为长期贸易合作。",
       keywords: ["上海展会服务公司", "关于 JU Fair Global", "展会服务商"],
     },
@@ -282,6 +282,8 @@ const PAGE_SEO: Record<RoutePath, Record<Lang, PageMeta>> = {
     },
   },
 
+  // Legacy: /global-network now 301s to /about#global-network, so this entry never
+  // renders. It stays only because PAGE_SEO is keyed by every RoutePath.
   "/global-network": {
     en: {
       title: "Global Network - 11 Countries | JU Fair Global",
@@ -544,7 +546,7 @@ const OG_IMAGES: Record<RoutePath, OgImage> = {
   "/agritech-china-2027": HERO_CARD,
   "/upcoming-exhibitions": HERO_CARD,
   "/": HERO_CARD,
-  "/global-network": HERO_CARD,
+  "/global-network": HERO_CARD, // legacy redirect source; never rendered
   "/contact": HERO_CARD,
   // The legal and FAQ pages carry the branded hero rather than a photograph —
   // a pavilion shot beside "Privacy Policy" reads as a mismatch.

@@ -181,22 +181,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/experience" />
   </url>
   <url>
-    <loc>https://www.jufairglobal.com/global-network</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.jufairglobal.com/global-network" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.jufairglobal.com/cn/global-network" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/global-network" />
-  </url>
-  <url>
-    <loc>https://www.jufairglobal.com/cn/global-network</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.jufairglobal.com/global-network" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.jufairglobal.com/cn/global-network" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.jufairglobal.com/global-network" />
-  </url>
-  <url>
     <loc>https://www.jufairglobal.com/partner</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -1,4 +1,4 @@
-.exhibitions-page {
+﻿.exhibitions-page {
   color: var(--color-primary);
   background: var(--color-surface);
 }
@@ -437,43 +437,6 @@
 .exhibitions-service:hover {
   color: var(--color-accent-text);
 }
-.exhibitions-contact {
-  position: relative;
-  overflow: hidden;
-  padding-block: 72px;
-  color: white;
-  background: #052b59;
-}
-.exhibitions-contact-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right 47%;
-}
-.exhibitions-contact-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #052b59 20%, #052b59de 52%, #052b5940);
-}
-.exhibitions-contact > .container-x {
-  position: relative;
-}
-.exhibitions-contact h2 {
-  font: 700 var(--text-display)/1.25 var(--font-display);
-  max-width: 800px;
-  color: white;
-  margin-bottom: 8px;
-}
-.exhibitions-contact p {
-  margin-bottom: 28px;
-  font-size: 1.0625rem;
-}
-body:has(.exhibitions-page) footer {
-  margin-top: 0;
-  border-top: 1px solid #ffffff40;
-}
 .exhibitions-empty {
   display: flex;
   flex-direction: column;
@@ -584,9 +547,6 @@ body:has(.exhibitions-page) footer {
   }
   .exhibitions-hero-enquire {
     margin-inline-start: 0;
-  }
-  .exhibitions-contact {
-    padding-block: 60px;
   }
   .exhibitions-featured {
     padding-block: 40px 60px;

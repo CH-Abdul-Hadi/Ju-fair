@@ -11,7 +11,7 @@
  * Built on `cobe`, already a dependency but unused before this.
  *
  * Data comes from lib/hubs — the same array that labels the region panel and
- * the /global-network chips, so nothing can drift.
+ * the /about#global-network map, so nothing can drift.
  *
  * Engineering notes:
  *  - cobe is imported dynamically inside the effect: it touches WebGL so it

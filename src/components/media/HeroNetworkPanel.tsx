@@ -8,7 +8,7 @@
  * (`globalNetwork.regions`, `globalNetwork.stats`, `globalNetwork.activeRegions`,
  * `contact.sidebar.hq`, `footer.address`) — so the panel is fully bilingual
  * without introducing a single new translation key, and the counts stay in sync
- * with the /global-network page automatically.
+ * with the /about#global-network section automatically.
  *
  * Hidden below `lg`, which is exactly where the empty column existed.
  */
@@ -59,7 +59,7 @@ export function HeroNetworkPanel() {
         </div>
 
         {/* ── Region chips ──
-            The full country breakdown lives on /global-network; here the
+            The full country breakdown lives on /about#global-network; here the
             region names alone label what the globe's markers represent, and
             keep the panel meaningful in both languages. */}
         <ul className="hidden lg:flex flex-wrap justify-center gap-1.5 pb-4 pt-1">

@@ -347,32 +347,6 @@ function UpcomingExhibitionsContent() {
             ))}
           </div>
         </section>
-        <section className="exhibitions-contact">
-          <OptimizedImage
-            deferUntilVisible
-            src="/hero.webp"
-            alt=""
-            aria-hidden="true"
-            className="exhibitions-contact-image"
-            sizes="max(100vw, 1000px)"
-          />
-          <div className="exhibitions-contact-shade" aria-hidden="true" />
-          <div className="container-x">
-            <h2>
-              {copy("Let’s Explore New Business Opportunities Together", "携手探索新的商业机遇")}
-            </h2>
-            <p>
-              {copy(
-                "Contact JU FAIR GLOBAL today for personalized support and professional consulting.",
-                "立即联系 JU FAIR GLOBAL，获取个性化支持与专业咨询。",
-              )}
-            </p>
-            <LocalizedLink to="/contact" className="btn-primary exhibitions-pill">
-              {copy("Contact Us", "联系我们")}
-              <ArrowRight size={18} />
-            </LocalizedLink>
-          </div>
-        </section>
       </div>
     </SiteLayout>
   );

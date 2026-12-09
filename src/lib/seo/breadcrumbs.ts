@@ -11,7 +11,6 @@ export function breadcrumbLabel(path: RoutePath, lang: Lang): string {
     "/services": tx.nav.services,
     "/upcoming-exhibitions": tx.nav.upcomingExhibitions,
     "/experience": tx.nav.experience,
-    "/global-network": tx.nav.globalNetwork,
     "/partner": tx.nav.partner,
     "/contact": tx.nav.contact,
     "/faqs": tx.footer.links.faqs,

@@ -1,253 +1,171 @@
-import { OptimizedImage } from "@/components/media/OptimizedImage";
+﻿import { OptimizedImage } from "@/components/media/OptimizedImage";
 import { LocalizedLink } from "@/components/navigation/LocalizedLink";
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/translations";
+import "@/styles/header.css";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
   const { lang, setLang } = useLanguage();
   const tx = t(lang).nav;
-
-  // Nav links — "Become Our Partner" removed here; it lives as the CTA button
   const nav = [
     { to: "/", label: tx.home },
     { to: "/about", label: tx.about },
     { to: "/services", label: tx.services },
     { to: "/upcoming-exhibitions", label: tx.upcomingExhibitions },
     { to: "/experience", label: tx.experience },
-    { to: "/global-network", label: tx.globalNetwork },
     { to: "/contact", label: tx.contact },
   ] as const;
 
-  // Hysteresis: solidify at 48px, but don't go transparent again until 24px.
-  // A single threshold makes the bar flicker when the visitor hovers right on
-  // it — every tiny scroll re-triggers a 280ms cross-fade. The dead band
-  // between the two values removes that entirely.
   useEffect(() => {
     let frame = 0;
     const read = () => {
       frame = 0;
-      const y = window.scrollY;
-      setScrolled((was) => (was ? y > 24 : y > 48));
+      setScrolled((was) => (was ? window.scrollY > 24 : window.scrollY > 48));
     };
-    const handler = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(read);
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
     };
-    read(); // initialise on mount
-    window.addEventListener("scroll", handler, { passive: true });
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", handler);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
-  // Escape closes the mobile drawer — expected behaviour for any overlay menu,
-  // and the only way out for keyboard users who opened it without a pointer.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      // Skip an Escape a focused page widget already handled (React handlers
+      // run before this window listener); otherwise consume it here.
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        event.preventDefault();
+        setOpen(false);
+        menuRef.current?.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  // The drawer only exists below 1200px; widening past that closes it, or the
-  // header would stay solid with no visible way to dismiss the hidden drawer.
-  useEffect(() => {
-    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
     const desktop = window.matchMedia("(min-width: 1200px)");
-    const close = () => desktop.matches && setOpen(false);
-    close();
-    desktop.addEventListener("change", close);
-    return () => desktop.removeEventListener("change", close);
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    closeOnDesktop();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
   }, [open]);
 
-  const isTransparent = !scrolled && !open;
+  const changeLanguage = (next: "en" | "cn") => {
+    setOpen(false);
+    setLang(next);
+  };
+
+  const partnerLink = (mobile = false) => (
+    <LocalizedLink
+      to="/partner"
+      onClick={() => setOpen(false)}
+      className={`site-nav-cta${mobile ? " site-nav-cta-mobile" : ""}`}
+    >
+      {tx.becomePartner}
+      <ArrowUpRight size={16} aria-hidden="true" />
+    </LocalizedLink>
+  );
 
   return (
     <header
-      className={[
-        "fixed top-0 inset-x-0 z-50 transition-[height] duration-[var(--dur-nav)] ease-out-expo",
-        isTransparent ? "h-[88px]" : "h-[72px]",
-      ].join(" ")}
+      ref={headerRef}
+      className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
     >
-      {/* Solid surface layer — cross-fades in lockstep with the link colours. */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 border-b border-slate-200/70 bg-white/95 shadow-[0_4px_24px_rgba(11,29,58,0.07)] backdrop-blur-md transition-opacity duration-[var(--dur-nav)] ease-out-expo ${
-          isTransparent ? "opacity-0" : "opacity-100"
-        }`}
-      />
-      {/* One row, on the same container as page content, so the logo and the
-          CTA line up with the content edges below. Desktop nav starts at
-          1200px — the narrowest width where every link fits on one line. */}
-      <div className="container-x relative z-10 flex h-full items-center justify-between gap-6">
-        {/* ── Logo ── */}
-        <LocalizedLink
-          to="/"
-
-          className="relative flex items-center shrink-0"
-          style={{ width: "72px", height: "48px" }}
-        >
-          {/* logo_white.png — shown on transparent/hero state */}
+      <div className="site-nav-bar">
+        <LocalizedLink to="/" className="site-nav-brand" onClick={() => setOpen(false)}>
+          {/* Both logos stay mounted so logo_dark.png is already loaded when the
+              bar turns white on scroll; header.css shows one at a time. */}
           <OptimizedImage
             src="/logo_white.png"
-            alt="JU Fair Global"
-            sizes="72px"
+            alt={scrolled ? "" : "JU Fair Global"}
+            aria-hidden={scrolled || undefined}
+            sizes="64px"
+            width={64}
+            height={40}
             loading="eager"
             fetchPriority="high"
-            width={72}
-            height={48}
-            className={`absolute inset-0 h-full w-full object-contain object-left transition-all duration-[var(--dur-nav)] ease-out-expo ${
-              isTransparent
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 -translate-y-1 pointer-events-none"
-            }`}
+            className="site-nav-logo site-nav-logo-light h-10 w-16 object-contain"
           />
-          {/* logo_dark.png — shown on scrolled/solid state */}
           <OptimizedImage
             src="/logo_dark.png"
-            alt="JU Fair Global"
-            sizes="72px"
+            alt={scrolled ? "JU Fair Global" : ""}
+            aria-hidden={!scrolled || undefined}
+            sizes="64px"
+            width={64}
+            height={40}
             loading="eager"
-            fetchPriority={isTransparent ? "low" : "high"}
-            width={72}
-            height={48}
-            className={`absolute inset-0 h-full w-full object-contain object-left transition-all duration-[var(--dur-nav)] ease-out-expo ${
-              !isTransparent
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-1 pointer-events-none"
-            }`}
+            fetchPriority="low"
+            className="site-nav-logo site-nav-logo-dark h-10 w-16 object-contain"
           />
         </LocalizedLink>
 
-        {/* ── Desktop Nav Links ── */}
-        <nav
-          className="hidden min-w-0 items-center gap-0.5 min-[1200px]:flex"
-          aria-label={tx.mainNav}
-        >
-          {nav.map((n) => (
+        <nav className="site-nav-desktop" aria-label={tx.mainNav}>
+          {nav.map((item) => (
             <LocalizedLink
-              key={n.to}
-              to={n.to}
-
-              className={`
-                relative whitespace-nowrap px-2.5 py-2 text-[13px] font-medium rounded-md
-                transition-colors duration-[var(--dur-nav)] ease-out-expo
-                after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
-                after:h-[2px] after:w-0 after:rounded-full
-                after:transition-[width] after:duration-300
-                hover:after:w-6
-                ${
-                  isTransparent
-                    ? "text-white/85 [text-shadow:0_1px_3px_rgba(4,16,31,0.45)] hover:text-white hover:bg-white/10 after:bg-white"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 after:bg-primary"
-                }
-              `}
-              activeProps={{
-                className: isTransparent
-                  ? "text-white font-semibold after:!w-6"
-                  : "text-primary font-semibold after:!w-6",
-                // The active item was styled but never announced — a screen
-                // reader had no way to know which page it was on.
-                "aria-current": "page",
-              }}
-              activeOptions={{ exact: n.to === "/" }}
+              key={item.to}
+              to={item.to}
+              className="site-nav-link"
+              activeProps={{ className: "is-active", "aria-current": "page" }}
+              activeOptions={{ exact: item.to === "/" }}
             >
-              {n.label}
+              {item.label}
             </LocalizedLink>
           ))}
         </nav>
 
-        {/* ── Desktop Right: Language + CTA ── */}
-        <div className="hidden items-center gap-3 shrink-0 min-[1200px]:flex">
-          <LanguageToggle
-            lang={lang}
-            setLang={setLang}
-            isTransparent={isTransparent}
-            languageSelectorLabel={tx.languageSelector}
-          />
-          <LocalizedLink
-            to="/partner"
-
-            className={`
-              inline-flex items-center justify-center whitespace-nowrap
-              h-[38px] px-4 rounded-lg
-              text-[13px] font-semibold tracking-wide
-              transition-all duration-[var(--dur-nav)] ease-out-expo
-              ${
-                isTransparent
-                  ? "bg-accent text-accent-ink hover:bg-accent-hover shadow-[0_0_0_1px_rgba(255,255,255,0.15)]"
-                  : "bg-primary text-white hover:bg-primary/90 shadow-sm"
-              }
-            `}
+        <div className="site-nav-actions">
+          <LanguageToggle lang={lang} setLang={changeLanguage} label={tx.languageSelector} />
+          <div className="site-nav-partner">{partnerLink()}</div>
+          <button
+            ref={menuRef}
+            type="button"
+            className="site-nav-menu"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={tx.menuToggle}
+            aria-expanded={open}
+            aria-controls={panelId}
           >
-            {tx.becomePartner}
-          </LocalizedLink>
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
-
-        {/* ── Mobile Hamburger ── */}
-        <button
-          className={`min-[1200px]:hidden relative z-10 p-2.5 rounded-lg transition-colors duration-[var(--dur-nav)] ease-out-expo ${
-            isTransparent ? "text-white hover:bg-white/10" : "text-slate-700 hover:bg-slate-100"
-          }`}
-          onClick={() => setOpen(!open)}
-          aria-label={tx.menuToggle}
-          aria-expanded={open}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
       </div>
 
-      {/* The closed mobile drawer is excluded from focus and the accessibility tree. */}
-      <div
-        inert={!open}
-        className={`min-[1200px]:hidden absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl
-          transition-all duration-300 ease-in-out origin-top overflow-hidden
-          ${open ? "opacity-100 scale-y-100 pointer-events-auto" : "opacity-0 scale-y-95 pointer-events-none"}
-        `}
-      >
-        <div className="px-4 py-4 flex flex-col gap-1">
-          {nav.map((n) => (
+      <div id={panelId} className="site-nav-panel" hidden={!open}>
+        <nav aria-label={tx.mainNav}>
+          {nav.map((item) => (
             <LocalizedLink
-              key={n.to}
-              to={n.to}
-
+              key={item.to}
+              to={item.to}
               onClick={() => setOpen(false)}
-              className="py-3 px-4 text-[15px] font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-lg transition-colors"
-              activeProps={{
-                className: "text-primary bg-primary/5 font-semibold",
-                "aria-current": "page",
-              }}
-              activeOptions={{ exact: n.to === "/" }}
+              className="site-nav-mobile-link"
+              activeProps={{ className: "is-active", "aria-current": "page" }}
+              activeOptions={{ exact: item.to === "/" }}
             >
-              {n.label}
+              {item.label}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </LocalizedLink>
           ))}
-          <div className="mt-3 pt-4 border-t border-slate-100 flex flex-col gap-3 px-2">
-            <LocalizedLink
-              to="/partner"
-
-              onClick={() => setOpen(false)}
-              className="w-full flex items-center justify-center h-12 rounded-xl bg-primary text-white text-[15px] font-semibold transition-opacity hover:opacity-90"
-            >
-              {tx.becomePartner}
-            </LocalizedLink>
-            <div className="flex justify-center pt-1">
-              <LanguageToggle
-                lang={lang}
-                setLang={setLang}
-                isTransparent={false}
-                languageSelectorLabel={tx.languageSelector}
-              />
-            </div>
-          </div>
-        </div>
+        </nav>
+        {partnerLink(true)}
       </div>
     </header>
   );
@@ -256,47 +174,25 @@ export function Header() {
 function LanguageToggle({
   lang,
   setLang,
-  isTransparent,
-  languageSelectorLabel,
+  label,
 }: {
   lang: "en" | "cn";
-  setLang: (l: "en" | "cn") => void;
-  isTransparent: boolean;
-  languageSelectorLabel: string;
+  setLang: (lang: "en" | "cn") => void;
+  label: string;
 }) {
-  const containerClass = isTransparent
-    ? "border-white/20 bg-white/8"
-    : "border-slate-200 bg-slate-50/80";
-
-  const activeClass = "bg-primary text-white font-semibold shadow-sm";
-  const inactiveClass = isTransparent
-    ? "text-white/65 hover:text-white hover:bg-white/10"
-    : "text-slate-500 hover:text-slate-800 hover:bg-white";
-
   return (
-    <div
-      className={`flex items-center rounded-lg border overflow-hidden p-0.5 transition-colors ${containerClass}`}
-      role="group"
-      aria-label={languageSelectorLabel}
-    >
-      <button
-        onClick={() => setLang("en")}
-        className={`px-3 py-1.5 text-[11px] font-bold tracking-widest uppercase rounded-[5px] transition-all duration-200 cursor-pointer ${
-          lang === "en" ? activeClass : inactiveClass
-        }`}
-        aria-pressed={lang === "en"}
-      >
-        EN
-      </button>
-      <button
-        onClick={() => setLang("cn")}
-        className={`px-3 py-1.5 text-[11px] font-bold tracking-widest uppercase rounded-[5px] transition-all duration-200 cursor-pointer ${
-          lang === "cn" ? activeClass : inactiveClass
-        }`}
-        aria-pressed={lang === "cn"}
-      >
-        中文
-      </button>
+    <div className="site-nav-language" role="group" aria-label={label}>
+      {(["en", "cn"] as const).map((value) => (
+        <button
+          key={value}
+          type="button"
+          onClick={() => setLang(value)}
+          aria-pressed={lang === value}
+          lang={value === "cn" ? "zh-CN" : "en"}
+        >
+          {value === "en" ? "EN" : "中文"}
+        </button>
+      ))}
     </div>
   );
 }

@@ -1,163 +1,232 @@
-import { OptimizedImage } from "@/components/media/OptimizedImage";
-
+﻿import { OptimizedImage } from "@/components/media/OptimizedImage";
 import { LocalizedLink } from "@/components/navigation/LocalizedLink";
-import { SiteLayout, PageHero } from "@/components/layout/SiteLayout";
-import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { MagneticArea } from "@/components/motion/MagneticArea";
+import { SiteLayout } from "@/components/layout/SiteLayout";
+import { PageBreadcrumb } from "@/components/layout/PageBreadcrumb";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/translations";
-
-import { Users, Handshake, Headphones, Building2, CheckCircle2, ArrowRight } from "lucide-react";
+import {
+  Users,
+  Handshake,
+  Headphones,
+  Building2,
+  ArrowRight,
+  CircleArrowRight,
+  Database,
+  Mail,
+  Share2,
+  PanelsTopLeft,
+  CalendarDays,
+  Languages,
+  ChartNoAxesCombined,
+  BedDouble,
+  CarFront,
+  Layers,
+  Target,
+  Globe2,
+} from "lucide-react";
+import "@/styles/services.css";
 
 const serviceIcons = [Users, Handshake, Headphones, Building2];
-
-// Locally served, and matched to each service rather than generic office stock.
-// Order follows translations.services.items.
-// `base` drives the WebP srcset; `src` is the fallback for browsers without
-// WebP support.
+const pointIcons = [
+  [Database, Mail, Share2, PanelsTopLeft, Handshake],
+  [CalendarDays, Users, Languages, ChartNoAxesCombined],
+  [Mail, BedDouble, CarFront],
+  [Users, Layers, CalendarDays, ChartNoAxesCombined],
+];
 const serviceImages = [
+  { src: "/Expo/expo2.jpeg", alt: "International buyers meeting exhibitors on the show floor" },
   {
-    base: "/Expo/expo2",
-    src: "/Expo/expo2.jpeg",
-    alt: "International buyers with event badges meeting exhibitors on the show floor",
-  },
-  {
-    base: "/images/business-deal",
     src: "/images/business-deal.webp",
-    alt: "Two partners closing a deal after a matchmaking meeting",
+    alt: "Business partners celebrating a successful matchmaking meeting",
   },
   {
-    base: "/images/networking-evening",
     src: "/images/networking-evening.webp",
-    alt: "Buyers hosted at an evening networking reception",
+    alt: "International buyers at an evening networking reception",
   },
   {
-    base: "/Expo/expo1",
     src: "/Expo/expo1.jpeg",
-    alt: "National pavilion stand built for an international exhibition",
+    alt: "Exhibitors and international delegates at an exhibition pavilion",
   },
 ];
+const labels = {
+  en: ["Core Service", "Match & Connect", "Buyer Experience", "Global Reach"],
+  cn: ["核心服务", "精准对接", "买家体验", "全球拓展"],
+};
 
-/** One image per row, half the content column on desktop. */
-const SERVICE_IMAGE_SIZES = "(min-width: 768px) 45vw, 92vw";
+function ServiceWaves() {
+  return (
+    <svg
+      className="services-waves"
+      viewBox="0 0 1440 280"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 22 }, (_, i) => (
+        <path
+          key={i}
+          d={`M-80 ${115 + i * 6} C220 ${-15 + i * 9}, 300 ${360 - i * 2}, 780 ${210 + i * 3} S1220 ${300 - i * 8}, 1510 ${30 + i * 5}`}
+        />
+      ))}
+    </svg>
+  );
+}
 
 export function ServicesPage() {
   const { lang } = useLanguage();
   const tx = t(lang).services;
-
+  const cn = lang === "cn";
   return (
-    <SiteLayout>
-      <PageHero eyebrow={tx.hero.eyebrow} title={tx.hero.title} subtitle={tx.hero.subtitle} />
-
-      {tx.items.map((s, i) => {
-        const isEven = i % 2 === 0;
-        const Icon = serviceIcons[i];
+    <SiteLayout className="services-page">
+      <section className="services-hero" aria-labelledby="services-title">
+        <OptimizedImage
+          src="/hero.webp"
+          alt=""
+          aria-hidden="true"
+          width={1774}
+          height={887}
+          loading="eager"
+          fetchPriority="high"
+          className="services-hero-world"
+        />
+        <div className="services-hero-wash" aria-hidden="true" />
+        <div className="services-hero-art" aria-hidden="true">
+          <div className="services-hero-photo">
+            <OptimizedImage
+              src="/Expo/expo4.jpeg"
+              alt=""
+              width={800}
+              height={600}
+              loading="eager"
+              sizes="(min-width: 768px) 38vw, 85vw"
+            />
+          </div>
+          <span className="services-hero-ribbon" />
+        </div>
+        <div className="services-container services-hero-inner">
+          <PageBreadcrumb className="services-breadcrumb" />
+          <div className="services-hero-copy">
+            <p className="services-hero-label">{tx.hero.eyebrow}</p>
+            <h1 id="services-title">
+              {cn ? (
+                tx.hero.title
+              ) : (
+                <>
+                  Buyer Recruitment
+                  <br />
+                  &amp; Beyond <span className="services-gold-stroke" aria-hidden="true" />
+                </>
+              )}
+            </h1>
+            <p className="services-hero-description">{tx.hero.subtitle}</p>
+            <div className="services-hero-actions">
+              <a href="#service-1" className="services-button">
+                {cn ? "探索我们的服务" : "Explore Our Services"}
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <LocalizedLink to="/experience" className="services-button services-button-outline">
+                <CircleArrowRight size={23} aria-hidden="true" />
+                {cn ? "查看服务概览" : "View Overview"}
+              </LocalizedLink>
+            </div>
+          </div>
+        </div>
+        <svg
+          className="services-hero-curve"
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0 65C280 0 310 27 650 26S1170 45 1440 10V70H0Z" />
+        </svg>
+      </section>
+      {tx.items.map((service, index) => {
+        const Icon = serviceIcons[index];
         return (
           <section
-            key={s.title}
-            className={`section-pad ${isEven ? "bg-surface" : "bg-surface-sunken"}`}
+            id={`service-${index + 1}`}
+            key={service.title}
+            className={`services-section services-section-${index + 1} ${index % 2 ? "services-section-dark" : "services-section-light"}`}
+            aria-labelledby={`service-title-${index}`}
           >
-            <div className="container-x">
-              <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
-                {/* Text Content — the taller column, so it scrolls past the
-                    pinned image below. */}
-                <ScrollReveal
-                  direction={isEven ? "left" : "right"}
-                  className={isEven ? "lg:order-1" : "lg:order-2"}
-                >
-                  <div>
-                    <div className="icon-chip mb-6 !h-16 !w-16 !rounded-2xl">
-                      <Icon size={30} />
-                    </div>
-                    <h2 className="text-section font-bold text-primary">{s.title}</h2>
-                    <div className="mt-5 h-1 w-12 rounded-full bg-accent" />
-
-                    <p className="mt-6 text-[17px] text-muted-foreground leading-[1.7]">{s.desc}</p>
-
-                    <ul className="mt-8 space-y-4">
-                      {s.points.map((p) => (
-                        <li
-                          key={p}
-                          className="flex items-start gap-3 bg-white p-4 rounded-xl border border-border shadow-sm"
-                        >
-                          <CheckCircle2 size={20} className="text-accent-text shrink-0 mt-0.5" />
-                          <span className="text-[15px] font-semibold text-primary">{p}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <MagneticArea className="mt-10">
-                      <LocalizedLink to="/contact" className="btn-primary inline-flex">
-                        {s.cta} <ArrowRight size={16} className="ml-1" />
-                      </LocalizedLink>
-                    </MagneticArea>
-                  </div>
-                </ScrollReveal>
-
-                {/* Image — pinned while the text column scrolls past it.
-                    lg:top-28 clears the fixed header. Deliberately NOT wrapped
-                    in ScrollReveal: a transformed ancestor would make the
-                    sticky offset resolve against the wrong box. */}
-                <div
-                  className={`relative lg:sticky lg:top-28 ${isEven ? "lg:order-2" : "lg:order-1"}`}
-                >
-                  <div
-                    className={`absolute -inset-2 sm:-inset-4 bg-primary/5 rounded-[24px] transform transition-transform duration-500 hover:rotate-0 ${isEven ? "rotate-3" : "-rotate-3"}`}
-                  />
-                  <OptimizedImage
-                    sizes={SERVICE_IMAGE_SIZES}
-                    src={serviceImages[i].src}
-                    alt={serviceImages[i].alt}
-                    width={800}
-                    height={500}
-                    loading="lazy"
-                    decoding="async"
-                    className="relative rounded-[20px] shadow-[0_20px_50px_rgba(11,61,145,0.12)] object-cover w-full h-[240px] sm:h-[340px] md:h-[500px]"
-                  />
-
-                  {/* Floating Info Card */}
-                  <div
-                    className={`absolute -bottom-8 ${isEven ? "-left-8" : "-right-8"} hidden md:block bg-white p-6 rounded-[16px] shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-border`}
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-primary/10 grid place-items-center">
-                        <CheckCircle2 className="text-primary" size={24} />
-                      </div>
-                      <div>
-                        <div className="text-[12px] uppercase tracking-wider text-muted-foreground font-bold">
-                          {s.floatingLabel}
-                        </div>
-                        <div className="text-[16px] font-bold text-primary">{s.floatingValue}</div>
-                      </div>
-                    </div>
-                  </div>
+            <ServiceWaves />
+            <span className="services-dots" aria-hidden="true" />
+            <div className="services-container services-row">
+              <div className="services-copy">
+                <div className="services-section-label">
+                  <span className="services-icon">
+                    <Icon size={31} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <span>
+                    {String(index + 1).padStart(2, "0")} / {labels[lang][index]}
+                  </span>
                 </div>
+                <h2 id={`service-title-${index}`}>{service.title}</h2>
+                <div className="services-heading-rule" aria-hidden="true" />
+                <p className="services-description">{service.desc}</p>
+                <ul className={`services-points ${index === 1 ? "services-points-grid" : ""}`}>
+                  {service.points.map((point, pointIndex) => {
+                    const PointIcon = pointIcons[index][pointIndex];
+                    return (
+                      <li key={point}>
+                        <PointIcon size={23} strokeWidth={1.6} aria-hidden="true" />
+                        <span>{point}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <LocalizedLink to="/contact" className="services-button services-start">
+                  {service.cta}
+                  <ArrowRight size={20} aria-hidden="true" />
+                </LocalizedLink>
+              </div>
+              <div className="services-visual">
+                <div className="services-photo-frame">
+                  <OptimizedImage
+                    src={serviceImages[index].src}
+                    alt={serviceImages[index].alt}
+                    width={800}
+                    height={700}
+                    sizes="(min-width: 768px) 45vw, 90vw"
+                    loading="lazy"
+                    className="services-photo"
+                  />
+                </div>
+                {index < 2 && (
+                  <div className="services-roi">
+                    <span className="services-roi-icon">
+                      <Target size={35} strokeWidth={1.6} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="services-roi-label">{service.floatingLabel}</span>
+                      <strong>{service.floatingValue}</strong>
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           </section>
         );
       })}
-      <section className="border-t border-border bg-surface py-10">
-        <div className="container-x max-w-4xl text-base leading-relaxed text-muted-foreground">
+      <section className="services-case-studies">
+        <div className="services-container services-case-inner">
+          <Globe2 size={66} strokeWidth={1.15} className="services-case-globe" aria-hidden="true" />
           <p>
-            {lang === "cn"
+            {cn
               ? "了解我们的服务如何落地：查看"
               : "See how these services work in practice: explore our "}
-            <LocalizedLink
-              to="/experience"
-              className="font-semibold text-primary underline underline-offset-4"
-            >
-              {lang === "cn" ? "展会案例与成果" : "exhibition case studies and results"}
+            <LocalizedLink to="/experience">
+              {cn ? "展会案例与成果" : "exhibition case studies and results"}
             </LocalizedLink>
-            {lang === "cn" ? "，并了解支持买家邀约的" : " and the "}
-            <LocalizedLink
-              to="/global-network"
-              className="font-semibold text-primary underline underline-offset-4"
-            >
-              {lang === "cn" ? "全球买家网络" : "global buyer network behind our recruitment"}
+            {cn ? "，并了解支持买家邀约的" : " and the "}
+            <LocalizedLink to="/about" hash="global-network">
+              {cn ? "全球买家网络" : "global buyer network behind our recruitment"}
             </LocalizedLink>
-            {lang === "cn" ? "。" : "."}
+            {cn ? "。" : "."}
           </p>
+          <LocalizedLink to="/experience" className="services-button services-case-button">
+            {cn ? "查看案例" : "View Case Studies"}
+            <ArrowRight size={18} aria-hidden="true" />
+          </LocalizedLink>
         </div>
       </section>
     </SiteLayout>

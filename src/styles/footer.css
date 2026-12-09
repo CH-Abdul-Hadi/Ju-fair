@@ -1,0 +1,81 @@
+﻿/* Default gap above the footer, for pages whose last section has no bottom
+   padding of its own (FAQs, partner, legal, exhibition pages). */
+.site-footer {
+  margin-top: 5rem;
+}
+/* Redesigned pages end on a full-bleed band designed to meet the footer. */
+:is(.home-page, .about-page, .services-page, .experience-page, .contact-page, .expo-detail-layout) > .site-footer,
+body:has(.exhibitions-page) .site-footer {
+  margin-top: 0;
+}
+@media (min-width: 1100px) {
+  .site-footer-main {
+    padding-block: 28px;
+    grid-template-columns: 1.45fr 0.75fr 0.75fr 2.3fr;
+    gap: 30px;
+  }
+  .site-footer-brand {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    align-content: start;
+    gap: 0 14px;
+  }
+  .site-footer-logo {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .site-footer-tagline {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .site-footer-socials {
+    margin-top: 12px;
+    gap: 9px;
+  }
+  .site-footer-socials a {
+    height: 27px;
+    width: 27px;
+  }
+  .site-footer-socials svg {
+    height: 13px;
+    width: 13px;
+  }
+  .site-footer-contact {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 22px;
+  }
+  .site-footer-contact > h3 {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .site-footer-contact > ul {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .site-footer-enquiries {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    padding: 0 0 0 22px;
+    border-top: 0;
+    border-left: 1px solid #ffffff26;
+  }
+  .site-footer h3,
+  .site-footer-enquiries > p {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+  .site-footer ul,
+  .site-footer-enquiries {
+    font-size: 10px;
+  }
+  .site-footer li + li {
+    margin-top: 4px;
+  }
+  .site-footer-bottom {
+    padding-block: 14px;
+    font-size: 10px;
+  }
+}

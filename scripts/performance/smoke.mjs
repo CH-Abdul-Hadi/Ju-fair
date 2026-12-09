@@ -99,12 +99,11 @@ try {
       await check('navigation menu and Escape', async () => {
         const previousHeading = await page.locator('main h1').innerText();
         assert.equal(await page.locator('header img').nth(0).getAttribute('fetchpriority'), 'high');
-        assert.equal(await page.locator('header img').nth(1).getAttribute('fetchpriority'), 'low');
+        assert.equal(await page.locator('header img').count(), 1);
         if (device === 'mobile') {
           const menu = page.locator('header button[aria-expanded]');
           await menu.click();
           await page.waitForFunction(el => el.getAttribute('aria-expanded') === 'true', await menu.elementHandle(), { timeout: 5000 });
-          assert.equal(await page.locator('header img').nth(1).getAttribute('fetchpriority'), 'high');
           await page.keyboard.press('Escape');
           await page.waitForFunction(el => el.getAttribute('aria-expanded') === 'false', await menu.elementHandle(), { timeout: 5000 });
           await menu.click();
@@ -166,12 +165,12 @@ try {
 
       await visit('/global-network');
       await check('hub selection and deselection', async () => {
-        const marker = page.locator('main div.cursor-pointer.group\\/pin').first();
+        const marker = page.locator('main button[data-hub-id="shanghai"]');
         await marker.scrollIntoViewIfNeeded();
         await settleVisible();
-        await page.waitForFunction(() => document.querySelectorAll('header img')[1]?.getAttribute('fetchpriority') === 'high', undefined, { timeout: 5000 });
+        await page.waitForFunction(() => document.querySelector('header')?.classList.contains('is-scrolled'), undefined, { timeout: 5000 });
         await marker.click();
-        const card = page.locator('main .max-w-sm.z-30');
+        const card = page.locator('main .about-map-selection');
         await card.waitFor();
         assert(await card.innerText());
         await marker.click();

@@ -1,5 +1,30 @@
 import { redirect } from "@tanstack/react-router";
+import type { Lang } from "@/translations";
 import { localizedPath, type RoutePath } from "@/lib/i18n/paths";
+
+/**
+ * Permanently redirects a retired route to the page that replaced it.
+ *
+ * The language is the one the retired URL was served in (`routeLang`), unless
+ * a legacy `?lang=en|cn` overrides it, the same values `redirectLegacyLang`
+ * accepts. Every other search parameter (utm_* and the like) is forwarded.
+ */
+export function redirectRetiredRoute(
+  target: RoutePath,
+  routeLang: Lang,
+  search: unknown,
+  hash?: string,
+): never {
+  const { lang, ...rest } = (search ?? {}) as Record<string, unknown>;
+  const resolved: Lang = lang === "en" || lang === "cn" ? lang : routeLang;
+  throw redirect({
+    to: localizedPath(target, resolved) as never,
+    search: rest as never,
+    hash,
+    replace: true,
+    statusCode: 301,
+  });
+}
 
 /**
  * Sends a legacy `?lang=` URL to its path-based equivalent, permanently.
